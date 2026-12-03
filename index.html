@@ -50,6 +50,23 @@ button.link{border:0;background:none;padding:4px 0;color:var(--err)}
 .wide{overflow-x:auto;scrollbar-width:auto;scrollbar-color:var(--mut) var(--line);padding-bottom:4px}.wide::-webkit-scrollbar{height:12px}.wide::-webkit-scrollbar-track{background:var(--line);border-radius:6px}.wide::-webkit-scrollbar-thumb{background:var(--mut);border-radius:6px}
 .dt th.sortable{cursor:pointer;user-select:none}.dt th .si{opacity:.5;font-size:.85em;margin-left:5px}.dt th .sa{margin-left:5px;color:var(--pri)}.dt th.sortable:hover{color:var(--ink)}
 .wrap.wd{max-width:1100px}
+.wrap.wg{max-width:none}
+.gwrap{max-height:68vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.gt{border-collapse:separate;border-spacing:0;font-size:.82rem;width:max-content;min-width:100%}
+.gt th,.gt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;background:var(--card);text-align:left}
+.gt thead th{position:sticky;z-index:2}
+.gt thead tr:first-child th{top:0;height:32px;padding:0 8px;white-space:nowrap;color:var(--mut);font-weight:600}
+.gt thead tr:first-child th[data-s]{cursor:pointer;user-select:none}
+.gt thead tr:first-child th.ro{font-style:italic}
+.gt thead tr.gf th{top:32px;padding:2px}
+.gt .gf input,.gt .gf select{width:100%;min-width:0;padding:3px 5px;font-size:.78rem;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.gt th.rn,.gt td.rn{position:sticky;left:0;z-index:1;text-align:center;color:var(--mut);padding:0 6px;min-width:46px}
+.gt thead th.rn{z-index:3}
+.gt td input,.gt td select{width:100%;min-width:0;border:0;border-radius:0;background:transparent;padding:5px 6px;font-size:.82rem}
+.gt td input:focus,.gt td select:focus{outline:2px solid var(--pri);outline-offset:-2px;background:var(--card)}
+.gt td.ro{padding:5px 8px;color:var(--mut);white-space:nowrap;background:var(--bg)}
+.gt td.dirty{background:rgba(184,137,43,.32)}
+.gt td.inv{background:rgba(179,38,30,.32)}
 .langbar{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .langbar button{padding:4px 12px;font-size:.85rem}
 .sm{padding:4px 10px;font-size:.82rem;margin:0}
@@ -115,6 +132,8 @@ body.adminOnly #tF,body.adminOnly #tL{display:none}
 #fcm .bx{max-width:620px}#fcm label{display:block;margin-top:10px}#fcm input{width:100%}
 @media print{body.cardprint .wrap{display:none!important}body.cardprint #fcm{position:static;display:block!important;background:none;padding:0}body.cardprint #fcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0}.fcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body:not(.ctOn) #tC{display:none}
+body:not(.vfOn) #tV{display:none}
+.hsd{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:2px 10px;font-size:.88rem;margin:2px 0}
 .mth{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;margin:2px;border:1px solid var(--line)}
 .mth.paid{background:rgba(31,122,77,.18)}.mth.partial{background:rgba(184,137,43,.28)}.mth.due{background:rgba(179,38,30,.16)}.mth.adv{background:rgba(31,78,121,.18)}
 @media print{body.rcprint .wrap{display:none!important}body.rcprint #rcm{position:static;display:block!important;background:none;padding:0}body.rcprint #rcm .bx{box-shadow:none;max-height:none;overflow:visible;max-width:none;padding:0}.rcard .fch{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -151,6 +170,7 @@ body:not(.ctOn) #tC{display:none}
 <button id="tF" class="on" type="button">புதிய பதிவு</button>
 <button id="tL" type="button">என் பதிவுகள் (<span id="cnt">0</span>)</button>
 <button id="tA" type="button">நிர்வாகி</button>
+<button id="tV" type="button">✔ சரிபார்ப்பு</button>
 <button id="tC" type="button">💰 பங்களிப்புகள்</button>
 </div>
 
@@ -180,6 +200,7 @@ body:not(.ctOn) #tC{display:none}
 
 <div style="height:14px"></div><div id="msg"></div>
 <button id="send" class="p" type="button" style="width:100%">சமர்ப்பிக்கவும்</button>
+<button id="sendV" class="p hide" type="button" style="width:100%;margin-top:8px">சேமித்து 'சரிபார்க்கப்பட்டது' எனக் குறி</button>
 </div>
 
 <div id="vA" class="hide">
@@ -192,7 +213,7 @@ body:not(.ctOn) #tC{display:none}
 <button id="aBack" class="link" type="button" style="margin-top:10px;color:var(--mut)">← தன்னார்வலர் உள்நுழைவு</button>
 </div>
 <div id="aBody" class="hide">
-<div class="tabs noprint wrapt"><button id="sE" class="on" type="button">இன்றைய நிகழ்வுகள்</button><button id="sA" type="button">பதிவுகள்</button><button id="sD" type="button">டாஷ்போர்டு</button><button id="sH" type="button">உள்நுழைவு வரலாறு</button><button id="sV" type="button">தன்னார்வலர்கள்</button><button id="sN" type="button">அன்பியங்கள்</button><button id="sB" type="button">நீக்கப்பட்டவை</button><button id="sC" type="button">மாற்றப் பதிவு</button><button id="alogout" type="button">வெளியேறு</button></div>
+<div class="tabs noprint wrapt"><button id="sE" class="on" type="button">இன்றைய நிகழ்வுகள்</button><button id="sA" type="button">பதிவுகள்</button><button id="sG" type="button">அட்டவணைப் பார்வை</button><button id="sD" type="button">டாஷ்போர்டு</button><button id="sH" type="button">உள்நுழைவு வரலாறு</button><button id="sV" type="button">தன்னார்வலர்கள்</button><button id="sN" type="button">அன்பியங்கள்</button><button id="sK" type="button">சரிபார்ப்பு ஒதுக்கீடு</button><button id="sB" type="button">நீக்கப்பட்டவை</button><button id="sC" type="button">மாற்றப் பதிவு</button><button id="alogout" type="button">வெளியேறு</button></div>
 <div id="aRec" class="hide">
 <div class="card">
 <h2>அனைத்துப் பதிவுகள் (<span id="acnt">0</span>)</h2>
@@ -212,6 +233,8 @@ body:not(.ctOn) #tC{display:none}
 <button id="pwBtn" class="p" type="button" style="width:100%;margin-top:12px">கடவுச்சொல்லை மாற்று</button>
 </details></div>
 </div>
+<div id="aGrid" class="hide"></div>
+<div id="aAsg" class="hide"></div>
 <div id="aVol" class="hide">
 <div class="card"><div class="hd"><h2>தன்னார்வலர்கள் (<span id="vcnt">0</span>)</h2><button id="vRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <div id="vMsg"></div>
@@ -288,6 +311,7 @@ body:not(.ctOn) #tC{display:none}
 </div>
 </div>
 
+<div id="vV" class="hide"></div>
 <div id="vC" class="hide"></div>
 
 <div id="vL" class="hide">
@@ -310,6 +334,7 @@ body:not(.ctOn) #tC{display:none}
 <div class="acts"><button id="vfyNo" type="button">ரத்து செய்</button><button id="vfyOk" type="button" class="p">✔ ஆம், சரிபார்க்கப்பட்டது எனக் குறி</button></div>
 </div>
 </div>
+<div id="hsm" class="vfy" role="dialog" aria-modal="true"><div class="bx"><h2 id="hsT">பதிவு வரலாறு</h2><div id="hsBody"></div><div class="acts"><button id="hsClose" type="button">மூடு</button></div></div></div>
 <div id="wait" class="wait" role="alert" aria-live="assertive"><div class="bx"><div class="spin"></div><div id="waitTxt"></div></div></div>
 
 <div id="rcm" class="vfy" role="dialog" aria-modal="true"><div class="bx"><div id="rcBody"></div><div id="rcAfter" class="noprint"></div>
@@ -330,7 +355,7 @@ body:not(.ctOn) #tC{display:none}
 <div class="acts"><button id="fcPrint" type="button">அச்சிடு / PDF</button><button id="fcClose" type="button">மூடு</button></div>
 </div></div></div>
 <script>
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbwtrQjfJNn3JgFND_jMYgwZjGu48x_ilLU8Zj0DeSN_HUzBnAIjylCXXGRx0vBK4yCLwg/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyKYCMPdSyP4c3ETLxaGQ1iJb2ZDgXqYCmP3ztRomLNF3ljXjarDKIjAlR4V6I5AirDzw/exec";
 var F=[["name","முழு பெயர்","text"],["gender","பாலினம்","sel",["ஆண்","பெண்","மற்றவை"]],["rel","குடும்பத் தலைவருடன் உறவு முறை","combo"],["status","உறுப்பினர் நிலை","sel",["உயிருடன்","இறந்தவர்"]],["dDate","இறந்த தேதி","date"],["dob","பிறந்த தேதி","date"],["pob","பிறந்த இடம்","text"],["bDate","திருமுழுக்கு பெற்ற தேதி","date"],["bPlace","திருமுழுக்கு பெற்ற பங்கு / இடம்","text"],["cDate","புது நன்மை பெற்ற தேதி","date"],["cPlace","புது நன்மை பெற்ற பங்கு / இடம்","text"],["kDate","உறுதி பூசுதல் பெற்ற தேதி","date"],["kPlace","உறுதி பூசுதல் பெற்ற பங்கு / இடம்","text"],["marital","திருமண நிலை","sel",["திருமணமாகாதவர்","திருமணமானவர்","விதவை / மனைவியை இழந்தவர்","துறவறம்"]],["mDate","திருமண / துறவற தேதி","date"],["mPlace","திருமணம் / துறவற இடம்","text"]];
 var REL=[["Mother","அம்மா"],["Father","அப்பா"],["Brother","சகோதரன்"],["Sister","சகோதரி"],["Son","மகன்"],["Daughter","மகள்"],["Husband","கணவர்"],["Wife","மனைவி"],["Grandfather","தாத்தா"],["Grandmother","பாட்டி"],["Grandson","பேரன்"],["Granddaughter","பேத்தி"],["Father-in-law","மாமனார்"],["Mother-in-law","மாமியார்"],["Brother-in-law","மைத்துனர்"],["Sister-in-law","மைத்துனி"]];
 function fillRel(){$("relList").innerHTML=REL.map(function(r){return'<option value="'+r[0]+'" label="'+(LANG==="en"?r[0]:r[1])+'"></option>'}).join("")}
@@ -424,9 +449,10 @@ function grab(box){
 function resetForm(){
   editMode=null;editId=null;editToken="";$("send").textContent="சமர்ப்பிக்கவும்";$("editBar").classList.add("hide");
   ["anbiyam","head","phone","addr","loc"].forEach(function(i){$(i).value=""});
+  $("anbiyam").disabled=false;$("sendV").classList.add("hide");$("delFam").classList.remove("hide");
   $("mem").innerHTML="";addMember();$("locMsg").textContent="";
 }
-function authPart(){return editMode==="admin"?{admin:adminPw}:{token:editToken}}
+function authPart(){return editMode==="admin"?{admin:adminPw}:editMode==="vfy"?{}:{token:editToken}}
 
 /* ---- "please wait" screen: while anything is running, the whole page is locked so nothing can be pressed twice ---- */
 var NET=0,slowT=null;
@@ -471,7 +497,7 @@ function summary(r){return{id:r.id,token:r.token,anbiyam:r.anbiyam,head:r.head,p
 function updateLocal(id,rec){var a=loadLocal();a.forEach(function(x){if(x.id===id){x.anbiyam=rec.anbiyam;x.head=rec.head;x.phone=rec.phone;x.count=rec.members.length}});saveLocal(a)}
 function dropLocal(id){saveLocal(loadLocal().filter(function(x){return x.id!==id}))}
 
-async function submit(){
+async function submit(vf){
   var members=grab($("mem")),phone=$("phone").value.trim();
   var rec={id:editId||(Date.now().toString(36)+Math.random().toString(36).slice(2,6)),anbId:$("anbiyam").value,anbiyam:anbText(),head:$("head").value.trim(),addr:$("addr").value.trim(),loc:$("loc").value.trim(),phone:phone,members:members,at:new Date().toISOString()};
   if(!rec.anbiyam||!rec.head){show("அன்பியம், குடும்பத் தலைவர் பெயர் ஆகியவற்றை நிரப்பவும்.","bad");return}
@@ -482,20 +508,22 @@ async function submit(){
     if(!g.value){show("குடும்ப உறுப்பினர் "+(gi+1)+": பாலினத்தைத் தேர்வு செய்யவும்.","bad");g.focus();return}
   }
   if(SCRIPT_URL.indexOf("http")!==0){show("SCRIPT_URL அமைக்கப்படவில்லை.","bad");return}
-  if(busy)return;busy=true;$("send").disabled=true;
+  if(busy)return;busy=true;$("send").disabled=true;$("sendV").disabled=true;
 
   if(editMode){   /* ---- correction of an existing record (owner or admin) ---- */
     var admin=editMode==="admin",id=editId;
-    var pl=Object.assign({action:admin?"update":"updateOwn",id:id,family:rec},authPart());
+    var vfy=editMode==="vfy";
+    var pl=Object.assign({action:admin?"update":vfy?"vfSave":"updateOwn",id:id,family:rec},authPart());if(vfy)pl.verify=vf===true;
     var j=await call(pl);
     if(j&&j.error==="duplicate"&&confirm(dupText(j.dup)))j=await call(Object.assign(pl,{force:true}));
     if(j&&j.ok){
-      if(!admin)updateLocal(id,rec);
+      if(!admin&&!vfy)updateLocal(id,rec);
       resetForm();
-      if(admin){tab("A");aMsg("மாற்றங்கள் சேமிக்கப்பட்டன.","ok");await refreshAdmin()}
+      if(vfy){tab("V");vfm(vf===true?"சரிபார்க்கப்பட்டதாகக் குறிக்கப்பட்டது.":"மாற்றங்கள் சேமிக்கப்பட்டன.","ok");await vfLoad(VF.off)}
+      else if(admin){tab("A");aMsg("மாற்றங்கள் சேமிக்கப்பட்டன.","ok");await refreshAdmin()}
       else{tab("L");renderList();lm("மாற்றங்கள் சேமிக்கப்பட்டன. நிர்வாகி மீண்டும் சரிபார்ப்பார்.","ok")}
     }else show(errText(j),"bad");
-    window.scrollTo(0,0);busy=false;$("send").disabled=false;return;
+    window.scrollTo(0,0);busy=false;$("send").disabled=false;$("sendV").disabled=false;return;
   }
 
   rec.token=newToken();                       /* secret edit key - stays on this device */
@@ -505,7 +533,7 @@ async function submit(){
   if(r.ok){a=loadLocal();a.forEach(function(x){if(x.id===rec.id){x.sent=true;delete x.pending}});saveLocal(a);resetForm();show("பதிவு சேமிக்கப்பட்டது. நன்றி! 'என் பதிவுகள்' பகுதியில் இதைத் திருத்தலாம்.","ok")}
   else if(r.cancelled){dropLocal(rec.id);show(errText({error:"duplicate"}),"bad")}
   else show("இணையத்தில் சேமிக்க முடியவில்லை. தகவல் இந்தச் சாதனத்தில் பாதுகாப்பாக உள்ளது; 'என் பதிவுகள்' பகுதியில் மீண்டும் அனுப்பவும்.","bad");
-  window.scrollTo(0,0);busy=false;$("send").disabled=false;renderList();
+  window.scrollTo(0,0);busy=false;$("send").disabled=false;$("sendV").disabled=false;renderList();
 }
 
 function renderList(){
@@ -534,6 +562,7 @@ function startEdit(f,mode,token){
   $("editName").textContent="திருத்துகிறீர்கள்: "+f.head;$("editBar").classList.remove("hide");
   $("send").textContent="மாற்றங்களைச் சேமிக்கவும்";
   var aid=f.anbId||(f.anbiyam?"~":"");fillAnb(aid,f.anbiyam);$("anbiyam").value=aid;$("head").value=f.head||"";$("phone").value=f.phone||"";$("addr").value=f.addr||"";$("loc").value=f.loc||"";
+  var vm_=mode==="vfy";$("anbiyam").disabled=vm_;$("sendV").classList.toggle("hide",!vm_);$("delFam").classList.toggle("hide",vm_);   /* a verifying volunteer corrects details, but cannot move or delete the family */
   $("mem").innerHTML="";
   (f.members&&f.members.length?f.members:[{}]).forEach(function(m){
     addMember();var c=$("mem").lastChild;
@@ -605,7 +634,7 @@ async function loadAllFams(){   /* everything - only the dashboard / CSV need th
   aMsg(errText(j),"bad");return false;
 }
 async function refreshAdmin(){famsFresh=false;await loadPage(PG.off)}
-function adminLogout(){adminPw="";ctAccess();CT.fam=null;fams=[];pageFams=[];famsFresh=false;pageStale=false;PG.off=0;PG.total=0;VOLS=[];LOGS=[];BIN=[];ANBA=[];ANBO=[];ANBS=[];fillAnb("");dashAnb="";sub("E");$("aBody").classList.add("hide");$("aLock").classList.remove("hide");$("alist").innerHTML="";aMsg("");showGate("")}
+function adminLogout(){adminPw="";gridReset();ctAccess();CT.fam=null;fams=[];pageFams=[];famsFresh=false;pageStale=false;PG.off=0;PG.total=0;VOLS=[];LOGS=[];BIN=[];ANBA=[];ANBO=[];ANBS=[];fillAnb("");dashAnb="";sub("E");$("aBody").classList.add("hide");$("aLock").classList.remove("hide");$("alist").innerHTML="";aMsg("");showGate("")}
 function verBadge(f){var v=f.ver==="Verified";return'<span class="vbadge '+(v?'on':'pend')+'">'+(v?"சரிபார்க்கப்பட்டது":"சரிபார்ப்பு நிலுவை")+'</span>'}
 function renderAdmin(){
   var c=PG.counts;
@@ -615,7 +644,7 @@ function renderAdmin(){
   $("alist").innerHTML=pageFams.length?pageFams.map(function(f){
     var ms=f.members||[],dead=ms.filter(function(x){return x.status===DEAD}).length,v=f.ver==="Verified";
     return '<div class="list-item"><b>'+esc(f.head)+'</b> '+verBadge(f)+'<span class="mut">'+esc(f.anbiyam)+' · '+esc(f.phone||"")+' · உறுப்பினர்கள்: '+ms.length+(dead?' (இறந்தவர்: '+dead+')':'')+'</span>'+(f.addr?'<div class="mut">'+esc(f.addr)+'</div>':'')+(f.colName?'<div class="mut">சேகரித்தவர்: '+esc(f.colName)+(f.colPhone?' · '+esc(f.colPhone):'')+(f.colDate?' · '+esc(f.colDate):'')+'</div>':'')+(v&&f.verAt?'<div class="mut">சரிபார்த்தவர்: '+esc(f.verBy||"Admin")+' · '+esc(f.verAt)+'</div>':'')+
-      '<button type="button" data-act="aver" data-id="'+esc(f.id)+'" data-st="'+(v?"Pending":"Verified")+'" style="'+BS+'">'+(v?"↺ நிலுவைக்கு மாற்று":"✔ சரிபார்")+'</button><button type="button" data-act="acard" data-id="'+esc(f.id)+'" style="'+BS+'">📇 குடும்ப அட்டை</button><button type="button" data-act="aedit" data-id="'+esc(f.id)+'" style="'+BS+'">திருத்து</button><button type="button" data-act="adel" data-id="'+esc(f.id)+'" style="'+BS+'">நீக்கு</button></div>';
+      '<button type="button" data-act="aver" data-id="'+esc(f.id)+'" data-st="'+(v?"Pending":"Verified")+'" style="'+BS+'">'+(v?"↺ நிலுவைக்கு மாற்று":"✔ சரிபார்")+'</button><button type="button" data-act="acard" data-id="'+esc(f.id)+'" style="'+BS+'">📇 குடும்ப அட்டை</button><button type="button" data-act="ahist" data-id="'+esc(f.id)+'" style="'+BS+'">🕘 வரலாறு</button><button type="button" data-act="aedit" data-id="'+esc(f.id)+'" style="'+BS+'">திருத்து</button><button type="button" data-act="adel" data-id="'+esc(f.id)+'" style="'+BS+'">நீக்கு</button></div>';
   }).join(""):'<p class="mut">இல்லை.</p>';
   $("apInfo").textContent="காட்டப்படுவது "+(PG.total?PG.off+1:0)+"–"+(PG.off+pageFams.length)+" / "+PG.total;
   $("apPrev").disabled=PG.off<=0;$("apNext").disabled=PG.off+PG.limit>=PG.total;
@@ -634,9 +663,10 @@ async function adminVerify(id,st){
 var VFY=null;
 function escA(s){return esc(s).replace(/"/g,"&quot;")}
 function kv(k,vHtml){return'<div class="kv"><span class="k">'+esc(k)+'</span><span class="v">'+(vHtml!==""&&vHtml!=null?vHtml:"—")+'</span></div>'}
-function openVerify(id){
-  var f=pageFams.find(function(r){return r.id===id});if(!f)return;
-  VFY=id;
+var VFYV=false;
+function openVerify(id,vf){
+  var f=vf||pageFams.find(function(r){return r.id===id});if(!f)return;
+  VFY=id;VFYV=!!vf;
   var ms=f.members||[],dead=ms.filter(function(x){return x.status===DEAD}).length,loc=String(f.loc||"");
   var h='<div class="mb"><h3>குடும்ப விவரங்கள்</h3>'
     +kv("குடும்பத் தலைவர்",esc(f.head))+kv("அன்பியம்",esc(f.anbiyam))+kv("அலைபேசி எண்",esc(f.phone))+kv("முகவரி",esc(f.addr))
@@ -657,9 +687,9 @@ function openVerify(id){
   $("vfy").classList.add("on");$("vfyNo").focus();
   $("vfy").firstElementChild.scrollTop=0;
 }
-function closeVerify(){VFY=null;$("vfy").classList.remove("on")}
+function closeVerify(){VFY=null;VFYV=false;$("vfy").classList.remove("on")}
 $("vfyNo").onclick=closeVerify;
-$("vfyOk").onclick=function(){var id=VFY;closeVerify();if(id)adminVerify(id,"Verified")};
+$("vfyOk").onclick=function(){var id=VFY,v=VFYV;closeVerify();if(!id)return;if(v)vfDo("vfVerify",id,"Verified",L("சரிபார்க்கப்பட்டதாகக் குறிக்கப்பட்டது.","Marked as verified."));else adminVerify(id,"Verified")};
 $("vfy").onclick=function(e){if(e.target===this)closeVerify()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&VFY)closeVerify()});
 
@@ -680,13 +710,13 @@ function dlCsv(out,name){
   document.body.appendChild(l);l.click();l.remove();
 }
 function rowsCsv(head,rows,name){dlCsv([head.map(tx).map(csvCell).join(",")].concat(rows.map(function(r){return r.map(csvCell).join(",")})),name)}
-function tab(n){["F","L","A","C"].forEach(function(k){$("v"+k).classList.toggle("hide",k!==n);$("t"+k).classList.toggle("on",k===n)});if(typeof updWide==="function")updWide()}
+function tab(n){["F","L","A","V","C"].forEach(function(k){$("v"+k).classList.toggle("hide",k!==n);$("t"+k).classList.toggle("on",k===n)});if(typeof updWide==="function")updWide()}
 
-$("addM").onclick=addMember;$("send").onclick=submit;
+$("addM").onclick=addMember;$("send").onclick=function(){submit()};$("sendV").onclick=function(){submit(true)};
 $("tF").onclick=function(){if(editMode)resetForm();tab("F")};
 $("tL").onclick=function(){tab("L");renderList()};
 $("tA").onclick=function(){tab("A")};
-$("cancelEdit").onclick=function(){var m=editMode;resetForm();tab(m==="admin"?"A":"L")};
+$("cancelEdit").onclick=function(){var m=editMode;resetForm();tab(m==="admin"?"A":m==="vfy"?"V":"L")};
 $("delFam").onclick=deleteFromForm;
 $("items").onclick=function(e){var b=e.target.closest("button[data-act]");if(!b)return;var id=b.dataset.id,a=b.dataset.act;
   if(a==="edit")ownEdit(id);else if(a==="del")ownDelete(id);else if(a==="link")copyLink(id);else if(a==="retry")retry(id);
@@ -695,13 +725,14 @@ $("alist").onclick=function(e){var b=e.target.closest("button[data-act]");if(!b)
   if(b.dataset.act==="aedit"){var f=pageFams.find(function(r){return r.id===b.dataset.id});if(f)startEdit(f,"admin","")}
   else if(b.dataset.act==="adel")adminDelete(b.dataset.id);
   else if(b.dataset.act==="acard")openCard(b.dataset.id);
+  else if(b.dataset.act==="ahist")openHist(b.dataset.id,false);
   else if(b.dataset.act==="aver"){if(b.dataset.st==="Verified")openVerify(b.dataset.id);else adminVerify(b.dataset.id,b.dataset.st)}};
 $("q").oninput=renderList;
 $("adl").onclick=async function(){if(await loadAllFams())makeCsv(fams,"parish-families-all.csv")};
 $("alogin").onclick=adminLogin;$("alogout").onclick=adminLogout;
 $("apw").onkeydown=function(e){if(e.key==="Enter")adminLogin()};
 /* ================= DASHBOARD (admin) ================= */
-var dashOn=false,dashAnb="",X={},T=today0();
+var gridOn=false,dashOn=false,dashAnb="",X={},T=today0();
 var DP=/^(\d{4})-(\d{2})-(\d{2})/;
 function pd(s){var m=DP.exec(s||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d.getTime())?null:d}
 function today0(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
@@ -1016,7 +1047,7 @@ function renderSearch(){
   ptSet("s",$("dSBt"),cols,rows,res.map(function(x){return x.f.id}),true);
 }
 
-function updWide(){document.querySelector(".wrap").classList.toggle("wd",dashOn&&!$("vA").classList.contains("hide"))}
+function updWide(){var w=document.querySelector(".wrap"),a=!$("vA").classList.contains("hide");w.classList.toggle("wd",dashOn&&a);w.classList.toggle("wg",gridOn&&a)}
 async function changePw(){
   var cur=$("pwCur").value,n1=$("pwNew").value,n2=$("pwNew2").value,m=function(t,c){msgBox("pwMsg",t,c)};
   if(!cur||!n1){m("தற்போதைய மற்றும் புதிய கடவுச்சொல்லை உள்ளிடவும்.","bad");return}
@@ -1030,12 +1061,14 @@ async function changePw(){
 }
 $("pwBtn").onclick=changePw;
 async function sub(n){
-  dashOn=(n==="D");
-  [["A","aRec"],["D","aDash"],["V","aVol"],["H","aHist"],["E","aToday"],["N","aAnb"],["B","aBin"],["C","aLog"]].forEach(function(p){$(p[1]).classList.toggle("hide",n!==p[0]);$("s"+p[0]).classList.toggle("on",n===p[0])});
+  dashOn=(n==="D");gridOn=(n==="G");
+  [["A","aRec"],["K","aAsg"],["G","aGrid"],["D","aDash"],["V","aVol"],["H","aHist"],["E","aToday"],["N","aAnb"],["B","aBin"],["C","aLog"]].forEach(function(p){$(p[1]).classList.toggle("hide",n!==p[0]);$("s"+p[0]).classList.toggle("on",n===p[0])});
   updWide();
   if(!adminPw)return;
   if(n==="A"&&pageStale){pageStale=false;loadPage()}
   if(n==="D"){if(!famsFresh)await loadAllFams();if(dashOn)renderDash()}   /* the dashboard needs every record, so it is loaded only when opened */
+  if(n==="G"){gridBuild();if(!Object.keys(GR.pend).length)await gridLoad(true)}   /* keep unsaved edits; otherwise show the current sheet */
+  if(n==="K")asgLoad();
   if(n==="V")loadVols();
   if(n==="H")loadLogs();
   if(n==="E"){if(!famsFresh)await loadAllFams();renderToday()}
@@ -1043,7 +1076,7 @@ async function sub(n){
   if(n==="B")loadBin();
   if(n==="C")loadChg(0);
 }
-$("sA").onclick=function(){sub("A")};$("sD").onclick=function(){sub("D")};$("sV").onclick=function(){sub("V")};$("sH").onclick=function(){sub("H")};$("sE").onclick=function(){sub("E")};$("sN").onclick=function(){sub("N")};$("sB").onclick=function(){sub("B")};$("sC").onclick=function(){sub("C")};
+$("sA").onclick=function(){sub("A")};$("sG").onclick=function(){sub("G")};$("sD").onclick=function(){sub("D")};$("sV").onclick=function(){sub("V")};$("sH").onclick=function(){sub("H")};$("sE").onclick=function(){sub("E")};$("sN").onclick=function(){sub("N")};$("sB").onclick=function(){sub("B")};$("sC").onclick=function(){sub("C")};
 $("dAnb").onchange=function(){dashAnb=this.value;renderDash()};
 $("dPriv").onchange=function(){$("aDash").classList.toggle("priv",this.checked)};
 $("dRef").onclick=async function(){if(await loadAllFams())renderDash()};
@@ -1059,6 +1092,296 @@ $("aDash").onclick=function(e){
   if(a){var v=decodeURIComponent(a.dataset.anb);dashAnb=(dashAnb===v)?"":v;renderDash()}
 };
 
+/* ================= SHEET VIEW (admin): all Members rows, filter every column, edit cells, paste, bulk-set ================= */
+var GR={built:false,cols:[],rows:[],anb:[],view:[],pend:{},filt:{},sort:{i:-1,d:1},off:0,byRow:{},cIdx:{},fam:{},idI:0},GPS=100,GFT=null;
+function L(ta,en){return LANG==="en"?en:ta}
+function grM(t,c){msgBox("grMsg",t,c)}
+function gv(r,i){var p=GR.pend[r[0]+"|"+GR.cols[i].c];return p?p.val:r[i+1]}
+function gOpt(o){return'<option value="'+escA(o)+'">'+esc(o)+'</option>'}
+function gW(c){var k=c.k;
+  if(k==="addr")return 240;if(k==="loc"||k==="anb")return 190;if(k==="name"||k==="head")return 170;if(k==="id"||k==="at"||k==="colDate"||k==="verAt")return 130;
+  if(c.t==="date")return 110;if(k==="phone"||k==="colPhone")return 120;if(/Place$|^pob$|^rel$|^marital$|^status$|^colName$|^verBy$/.test(k))return 150;return 120}
+function gNormDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s),d,mo,y;
+  if(m){y=+m[1];mo=+m[2];d=+m[3]}
+  else{m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s);if(!m)return"";d=+m[1];mo=+m[2];y=+m[3]}   /* dd-mm-yyyy / dd/mm/yyyy typed from old paper files */
+  var t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return"";
+  return y+"-"+p2(mo)+"-"+p2(d);
+}
+function gNorm(c,v){   /* -> {v: cleaned value, bad: true when it cannot be saved} */
+  v=String(v==null?"":v).trim();var bad=v.length>500;
+  if(c.t==="date"&&v){var n=gNormDate(v);if(n)v=n;else bad=true}
+  else if(c.t==="sel"&&v&&c.o.indexOf(v)<0)bad=true;
+  else if(c.t==="anb"){var q=v.toLowerCase().replace(/\s+/g," "),a=GR.anb.filter(function(x){return x.a&&x.n.toLowerCase().replace(/\s+/g," ")===q})[0];if(a)v=a.n;else bad=true}
+  if((c.k==="name"||c.k==="head")&&!v)bad=true;
+  return{v:v,bad:bad};
+}
+function gSet(r,i,val){   /* family-level columns are changed on every row of that family */
+  var c=GR.cols[i],x=gNorm(c,val),id=r[GR.idI+1],ts=c.f?(GR.fam[id]||[r]):[r];
+  ts.forEach(function(t){var key=t[0]+"|"+c.c;if(!x.bad&&x.v===t[i+1])delete GR.pend[key];else GR.pend[key]={row:t[0],id:id,col:c.c,old:t[i+1],val:x.v,bad:x.bad}});
+  return !x.bad;
+}
+function gcell(r,c,i){
+  var v=gv(r,i),p=GR.pend[r[0]+"|"+c.c];
+  if(!c.e)return'<td class="ro">'+esc(v)+'</td>';
+  var cls=p?(p.bad||p.err?"dirty inv":"dirty"):"";
+  if(c.t==="sel"||c.t==="anb"){
+    var l=c.t==="sel"?c.o.slice():GR.anb.filter(function(a){return a.a||a.n===v}).map(function(a){return a.n});
+    if(v&&l.indexOf(v)<0)l.unshift(v);
+    return'<td class="'+cls+'"><select data-ci="'+i+'">'+(c.t==="sel"?'<option value=""></option>':'')+l.map(function(o){return'<option value="'+escA(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select></td>';
+  }
+  return'<td class="'+cls+'"><input data-ci="'+i+'" value="'+escA(v)+'"'+(c.t==="date"?' placeholder="yyyy-mm-dd"':'')+'></td>';
+}
+function grow(r){var h='<td class="rn">'+r[0]+'</td>';GR.cols.forEach(function(c,i){h+=gcell(r,c,i)});return h}
+function gridRender(){
+  var s=GR.off,e=Math.min(s+GPS,GR.view.length),h="";
+  for(var n=s;n<e;n++)h+='<tr data-n="'+n+'">'+grow(GR.view[n])+'</tr>';
+  $("grBody").innerHTML=h||'<tr><td class="ro" colspan="'+(GR.cols.length+1)+'">'+L("பதிவுகள் இல்லை.","No rows.")+'</td></tr>';
+  gInfo();
+}
+function gInfo(){
+  var n=GR.view.length,s=GR.off,e=Math.min(s+GPS,n),k=Object.keys(GR.pend).length;
+  $("grInfo").textContent=(n?s+1:0)+"–"+e+" / "+n+(n!==GR.rows.length?"  ("+L("மொத்தம்","total")+" "+GR.rows.length+")":"");
+  $("grPrev").disabled=s<=0;$("grNext").disabled=e>=n;
+  $("grSave").textContent=L("சேமி","Save")+(k?" ("+k+")":"");$("grSave").disabled=!k;$("grDis").disabled=!k;
+}
+function gridView(){
+  var fs=[];GR.cols.forEach(function(c,i){var f=String(GR.filt[i]||"").trim();if(f)fs.push([i,f.toLowerCase()])});
+  var v=GR.rows.filter(function(r){
+    for(var k=0;k<fs.length;k++){
+      var i=fs[k][0],f=fs[k][1],c=GR.cols[i],x=String(gv(r,i)).toLowerCase();
+      if(f==="="){if(x!=="")return false}
+      else if(c.t==="sel"||c.t==="ver"||c.t==="anb"){if(x!==f)return false}
+      else if(x.indexOf(f)<0)return false;
+    }
+    return true;
+  });
+  if(GR.sort.i>=0){
+    var si=GR.sort.i,d=GR.sort.d;
+    v=v.map(function(r,k){return[String(gv(r,si)),k,r]}).sort(function(a,b){
+      if(a[0]===""&&b[0]!=="")return 1;if(b[0]===""&&a[0]!=="")return -1;
+      var c=a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:"base"});return c?c*d:a[1]-b[1];
+    }).map(function(x){return x[2]});
+  }
+  GR.view=v;GR.off=0;gridRender();
+}
+function gridHead(){
+  var h1='<tr><th class="rn">#</th>',h2='<tr class="gf"><th class="rn"></th>';
+  GR.cols.forEach(function(c,i){
+    var f=GR.filt[i]||"";
+    h1+='<th data-s="'+i+'"'+(c.e?'':' class="ro"')+' style="min-width:'+gW(c)+'px">'+esc(c.h)+(GR.sort.i===i?'<span class="sa">'+(GR.sort.d>0?"▲":"▼")+'</span>':'<span class="si">⇅</span>')+'</th>';
+    if(c.t==="sel"||c.t==="ver"||c.t==="anb"){
+      var os=c.t==="anb"?GR.anb.map(function(a){return a.n}):c.o;
+      h2+='<th><select data-f="'+i+'"><option value="">'+TX("(அனைத்தும்)","(all)")+'</option><option value="="'+(f==="="?' selected':'')+'>'+TX("(காலி)","(blank)")+'</option>'+os.map(function(o){return'<option value="'+escA(o)+'"'+(f===o?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select></th>';
+    }else h2+='<th><input data-f="'+i+'" value="'+escA(f)+'" placeholder="🔍"></th>';
+  });
+  $("grHead").innerHTML=h1+'</tr>'+h2+'</tr>';
+}
+function gridBuild(){
+  if(GR.built)return;GR.built=true;
+  $("aGrid").innerHTML='<div class="card"><div class="hd"><h2>'+TX("அட்டவணைப் பார்வை (Members தாள்)","Sheet view (Members sheet)")+'</h2>'+
+    '<span class="tools noprint"><button id="grRef" type="button" class="sm">⟳ '+TX("புதுப்பி","Refresh")+'</button><button id="grClr" type="button" class="sm">'+TX("வடிகட்டிகளை அழி","Clear filters")+'</button><button id="grCsv" type="button" class="sm">CSV</button><button id="grDis" type="button" class="sm">'+TX("மாற்றங்களை நீக்கு","Discard changes")+'</button><button id="grSave" type="button" class="sm p">'+TX("சேமி","Save")+'</button></span></div>'+
+    '<p class="mut" style="margin:0 0 8px">'+TX("ஒவ்வொரு தலைப்புக்குக் கீழும் உள்ள பெட்டியில் தட்டச்சு செய்து வடிகட்டலாம் (காலி கலங்களுக்கு = என்று உள்ளிடவும்). தலைப்பைத் தொட்டு வரிசைப்படுத்தலாம். கலத்தைத் திருத்தலாம்; Google Sheet / Excel-இல் இருந்து பல கலங்களை நகலெடுத்து ஒட்டலாம். மஞ்சள் = சேமிக்கப்படாத மாற்றம், சிவப்பு = தவறு. 'சேமி' அழுத்தும் வரை தாளில் மாறாது. அன்பியம், குடும்பத் தலைவர், அலைபேசி, முகவரி, இருப்பிடம் ஆகியவற்றை மாற்றினால் அந்தக் குடும்பத்தின் எல்லா வரிசைகளிலும் மாறும்.","Type under any heading to filter (enter = for blank cells). Click a heading to sort. Edit a cell, or copy several cells from Google Sheets / Excel and paste. Yellow = unsaved change, red = problem. Nothing changes in the sheet until you press Save. Changing anbiyam, head, phone, address or location changes ALL rows of that family.")+'</p>'+
+    '<div id="grMsg"></div>'+
+    '<div class="gwrap"><table class="gt"><thead id="grHead"></thead><tbody id="grBody"></tbody></table></div>'+
+    '<div class="pager noprint"><button id="grPrev" type="button" class="sm">'+TX("← முந்தைய 100","← Previous 100")+'</button><span id="grInfo" class="mut"></span><button id="grNext" type="button" class="sm">'+TX("அடுத்த 100 →","Next 100 →")+'</button></div></div>';
+}
+function gridLoad(keep){
+  return call({action:"gridList",admin:adminPw}).then(function(j){
+    if(!(j&&j.ok)){grM(errText(j),"bad");return false}
+    GR.cols=j.cols;GR.rows=j.rows;GR.anb=j.anb||[];GR.pend={};GR.byRow={};GR.cIdx={};GR.fam={};
+    GR.cols.forEach(function(c,i){GR.cIdx[c.c]=i;if(c.k==="id")GR.idI=i});
+    GR.rows.forEach(function(r){GR.byRow[r[0]]=r;var id=r[GR.idI+1];(GR.fam[id]=GR.fam[id]||[]).push(r)});
+    if(!keep){GR.filt={};GR.sort={i:-1,d:1}}
+    gridHead();
+    gridView();
+    return true;
+  });
+}
+function gridReset(){
+  GR.rows=[];GR.view=[];GR.pend={};GR.filt={};GR.sort={i:-1,d:1};GR.off=0;GR.byRow={};GR.fam={};
+  if(GR.built){$("grHead").innerHTML="";$("grBody").innerHTML="";$("grInfo").textContent="";grM("")}
+}
+function gCommit(p){   /* a change the server accepted becomes the new 'original' value */
+  var r=GR.byRow[p.row],i=GR.cIdx[p.col];if(!r)return;
+  r[i+1]=p.val;
+  if(GR.cols[i].t==="anb"){var a=GR.anb.filter(function(x){return x.n===p.val})[0],ai=GR.cols.map(function(c){return c.k}).indexOf("anbId");if(a&&ai>-1)r[ai+1]=a.i}
+}
+async function gridSave(){
+  var ks=Object.keys(GR.pend);if(!ks.length)return;
+  if(ks.some(function(k){return GR.pend[k].bad})){grM(L("சிவப்பு நிறக் கலங்களில் தவறான மதிப்பு உள்ளது. அவற்றைச் சரிசெய்யவும் அல்லது மாற்றங்களை நீக்கவும்.","Some red cells hold an invalid value. Fix them or discard the changes."),"bad");return}
+  if(!confirm(L(ks.length+" கல மாற்றங்களை Members தாளில் சேமிக்கவா?","Save "+ks.length+" cell change(s) to the Members sheet?")))return;
+  var list=ks.map(function(k){return GR.pend[k]}),saved=0,fail=0,stop=false;
+  $("grSave").disabled=true;
+  for(var s=0;s<list.length&&!stop;s+=500){
+    var part=list.slice(s,s+500),j=await call({action:"gridSave",admin:adminPw,changes:part.map(function(p){return{row:p.row,id:p.id,col:p.col,old:p.old,val:p.val}})});
+    if(!(j&&j.ok)){grM(errText(j),"bad");stop=true;break}
+    var fk={};(j.failed||[]).forEach(function(f){fk[f[0]+"|"+f[1]]=f[2]});
+    part.forEach(function(p){var key=p.row+"|"+p.col;if(fk[key]===undefined){gCommit(p);delete GR.pend[key];saved++}else{GR.pend[key].err=fk[key];fail++}});
+  }
+  if(!stop&&!fail){await gridLoad(true);grM(L(saved+" கல மாற்றங்கள் சேமிக்கப்பட்டன.",saved+" cell change(s) saved."),"ok")}
+  else{gridRender();if(!stop)grM(L(saved+" சேமிக்கப்பட்டன; "+fail+" சேமிக்கப்படவில்லை (வேறொருவர் அதே பதிவை மாற்றியிருக்கலாம்) - சிவப்பு கலங்களைப் பார்க்கவும்; 'புதுப்பி' மூலம் தற்போதைய தரவைப் பார்க்கலாம்.",saved+" saved; "+fail+" not saved (somebody may have changed the same record) - see the red cells; use Refresh to see the current data."),"bad")}
+}
+function gCell(t){
+  var tr=t.closest("tr"),r=GR.view[+tr.dataset.n],i=+t.dataset.ci,c=GR.cols[i];if(!r)return;
+  var ok=gSet(r,i,t.value),p=GR.pend[r[0]+"|"+c.c];
+  if(p&&t.tagName==="INPUT")t.value=p.val;
+  t.parentNode.className=p?(p.bad?"dirty inv":"dirty"):"";
+  if(c.f)[].forEach.call($("grBody").children,function(o){var q=GR.view[+o.dataset.n];if(q&&q!==r&&q[GR.idI+1]===r[GR.idI+1])o.innerHTML=grow(q)});
+  gInfo();
+  grM(ok?"":L("செல்லாத மதிப்பு (சிவப்பு கலம்). தேதி yyyy-mm-dd அல்லது dd-mm-yyyy வடிவில் இருக்க வேண்டும்.","Invalid value (red cell). Dates must be yyyy-mm-dd or dd-mm-yyyy."),"bad");
+}
+$("aGrid").addEventListener("click",function(e){
+  var th=e.target.closest("th[data-s]");
+  if(th){var i=+th.dataset.s;if(GR.sort.i===i){if(GR.sort.d>0)GR.sort.d=-1;else GR.sort={i:-1,d:1}}else GR.sort={i:i,d:1};gridHead();gridView();return}
+  var b=e.target.closest("button[id]");if(!b)return;
+  if(b.id==="grRef"){if(Object.keys(GR.pend).length&&!confirm(L("சேமிக்கப்படாத மாற்றங்கள் நீக்கப்படும். தொடரவா?","Unsaved changes will be lost. Continue?")))return;grM("");gridLoad(true)}
+  else if(b.id==="grClr"){GR.filt={};GR.sort={i:-1,d:1};gridHead();gridView()}
+  else if(b.id==="grDis"){if(confirm(L("சேமிக்கப்படாத எல்லா மாற்றங்களையும் நீக்கவா?","Discard all unsaved changes?"))){GR.pend={};grM("");gridRender()}}
+  else if(b.id==="grSave")gridSave();
+  else if(b.id==="grPrev"){GR.off=Math.max(0,GR.off-GPS);gridRender();$("aGrid").scrollIntoView()}
+  else if(b.id==="grNext"){GR.off+=GPS;gridRender();$("aGrid").scrollIntoView()}
+  else if(b.id==="grCsv"){rowsCsv(GR.cols.map(function(c){return c.h}),GR.view.map(function(r){return GR.cols.map(function(c,i){return gv(r,i)})}),"members-sheet-view.csv")}
+});
+$("aGrid").addEventListener("input",function(e){
+  var t=e.target;if(t.tagName!=="INPUT"||t.dataset.f===undefined)return;
+  clearTimeout(GFT);GFT=setTimeout(function(){GR.filt[+t.dataset.f]=t.value;gridView()},250);
+});
+$("aGrid").addEventListener("change",function(e){
+  var t=e.target;
+  if(t.dataset.f!==undefined){if(t.tagName==="SELECT"){GR.filt[+t.dataset.f]=t.value;gridView()}return}
+  if(t.dataset.ci!==undefined&&t.closest("#grBody"))gCell(t);
+});
+$("aGrid").addEventListener("paste",function(e){   /* several cells copied from Google Sheets / Excel: fill rightwards and downwards from the selected cell */
+  var t=e.target;if(t.dataset.ci===undefined||!t.closest("#grBody"))return;
+  var txt=((e.clipboardData||window.clipboardData).getData("text")||"").replace(/\r/g,"").replace(/\n$/,"");
+  if(txt.indexOf("\t")<0&&txt.indexOf("\n")<0)return;
+  e.preventDefault();
+  var n0=+t.closest("tr").dataset.n,c0=+t.dataset.ci,ok=0,bad=0;
+  txt.split("\n").forEach(function(ln,di){var r=GR.view[n0+di];if(!r)return;ln.split("\t").forEach(function(v,dj){var c=GR.cols[c0+dj];if(!c||!c.e)return;if(gSet(r,c0+dj,v))ok++;else bad++})});
+  gridRender();
+  grM(L(ok+" கலங்கள் ஒட்டப்பட்டன"+(bad?"; "+bad+" தவறானவை (சிவப்பு)":"")+". சரிபார்த்து 'சேமி' அழுத்தவும்.",ok+" cell(s) pasted"+(bad?"; "+bad+" invalid (red)":"")+". Check, then press Save."),bad?"bad":"ok");
+});
+$("aGrid").addEventListener("keydown",function(e){
+  var t=e.target;if(t.tagName!=="INPUT"||t.dataset.ci===undefined)return;
+  var dir=e.key==="Enter"?(e.shiftKey?-1:1):(e.key==="ArrowDown"?1:(e.key==="ArrowUp"?-1:0));if(!dir)return;
+  var tr=t.closest("tr"),nx=dir>0?tr.nextElementSibling:tr.previousElementSibling,n=nx&&nx.querySelector('input[data-ci="'+t.dataset.ci+'"]');
+  if(n){e.preventDefault();n.focus();n.select()}
+});
+window.addEventListener("beforeunload",function(e){if(Object.keys(GR.pend).length){e.preventDefault();e.returnValue=""}});
+
+
+/* ================= VERIFICATION BY VOLUNTEERS + AUDIT TRAIL + ADMIN ASSIGNMENT ================= */
+var VF={off:0,total:0,limit:10,fams:[],anb:[],counts:{all:0,pending:0,verified:0},busy:false};
+function vfm(t,c){msgBox("vfMsg",t,c)}
+function vfAccess(){document.body.classList.toggle("vfOn",!!(VOL&&VOL.vfy>0));if(!(VOL&&VOL.vfy>0)&&!$("vV").classList.contains("hide"))tab("F")}
+function vfBuild(){
+  if($("vfList"))return;
+  $("vV").innerHTML='<div class="card"><div class="hd"><h2>'+TX("சரிபார்ப்பு","Verification")+'</h2><button id="vfRef" type="button" class="sm">⟳ '+TX("புதுப்பி","Refresh")+'</button></div>'+
+    '<p class="mut" style="margin:0 0 8px">'+TX("உங்களுக்கு ஒதுக்கப்பட்ட அன்பியங்களின் குடும்பங்களை இங்கே பார்த்து, திருத்தி, சரிபார்க்கலாம்.","Review, correct and verify the families of the anbiyams assigned to you.")+'</p>'+
+    '<div id="vfStat" class="mut" style="margin:0 0 8px"></div><div id="vfMsg"></div>'+
+    '<div class="tools noprint" style="margin-bottom:8px"><select id="vfVer" aria-label="status"><option value="">'+TX("அனைத்தும்","All")+'</option><option value="Pending">'+TX("சரிபார்ப்பு நிலுவை","Pending verification")+'</option><option value="Verified">'+TX("சரிபார்க்கப்பட்டது","Verified")+'</option></select><select id="vfAnb" aria-label="anbiyam"></select></div>'+
+    '<div class="tools noprint"><input id="vfQ" type="text" placeholder="'+TX("பெயர் / எண் மூலம் தேடுக","Search by name / number")+'" style="flex:1 1 200px"><button id="vfSearch" type="button" class="sm">'+TX("தேடு","Search")+'</button></div>'+
+    '<div id="vfList"></div>'+
+    '<div class="pager noprint"><button id="vfPrev" type="button" class="sm">'+TX("← முந்தைய 10","← Previous 10")+'</button><span id="vfInfo" class="mut"></span><button id="vfNext" type="button" class="sm">'+TX("அடுத்த 10 →","Next 10 →")+'</button></div></div>';
+  $("vfSearch").onclick=function(){vfLoad(0)};$("vfRef").onclick=function(){vfLoad(VF.off)};
+  $("vfVer").onchange=$("vfAnb").onchange=function(){vfLoad(0)};
+  $("vfQ").onkeydown=function(e){if(e.key==="Enter")vfLoad(0)};
+  $("vfPrev").onclick=function(){vfLoad(Math.max(0,VF.off-VF.limit))};$("vfNext").onclick=function(){vfLoad(VF.off+VF.limit)};
+  $("vfList").onclick=function(e){
+    var b=e.target.closest("button[data-vf]");if(!b)return;var id=b.dataset.id,f=VF.fams.find(function(r){return r.id===id});if(!f)return;
+    if(b.dataset.vf==="edit")startEdit(f,"vfy","");
+    else if(b.dataset.vf==="hist")openHist(id,true);
+    else if(b.dataset.vf==="ok")vfOk(f);
+    else if(b.dataset.vf==="un")vfUn(id);
+  };
+}
+async function vfLoad(off){
+  vfBuild();
+  var j=await call({action:"vfList",offset:off==null?VF.off:off,ver:$("vfVer").value,anbId:$("vfAnb").value,q:$("vfQ").value.trim()});
+  if(!(j&&j.ok)){vfm(errText(j),"bad");return false}
+  VF.off=j.offset||0;VF.total=j.total||0;VF.limit=j.limit||10;VF.fams=j.families||[];VF.anb=j.anb||[];VF.counts={all:j.all||0,pending:j.pending||0,verified:j.verified||0};
+  var cur=$("vfAnb").value;
+  $("vfAnb").innerHTML='<option value="">'+TX("எனக்கு ஒதுக்கப்பட்ட எல்லா அன்பியங்களும்","All my assigned anbiyams")+'</option>'+VF.anb.map(function(a){return'<option value="'+escA(a.id)+'"'+(a.id===cur?' selected':'')+'>'+esc(a.name)+'</option>'}).join("");
+  $("vfStat").textContent=(LANG==="en"?"Pending: ":"சரிபார்ப்பு நிலுவை: ")+VF.counts.pending+" · "+(LANG==="en"?"Verified: ":"சரிபார்க்கப்பட்டது: ")+VF.counts.verified+" · "+(LANG==="en"?"Total: ":"மொத்தம்: ")+VF.counts.all;
+  $("vfList").innerHTML=VF.fams.length?VF.fams.map(function(f){
+    var ms=f.members||[],v=f.ver==="Verified";
+    return'<div class="list-item"><b>'+esc(f.head)+'</b> '+verBadge(f)+'<span class="mut">'+esc(f.anbiyam)+' · '+esc(f.phone||"")+' · '+TX("உறுப்பினர்கள்","Members")+': '+ms.length+'</span>'+(f.addr?'<div class="mut">'+esc(f.addr)+'</div>':'')+
+      (f.colName?'<div class="mut">'+TX("சேகரித்தவர்","Collected by")+': '+esc(f.colName)+(f.colDate?' · '+esc(f.colDate):'')+'</div>':'')+(v&&f.verAt?'<div class="mut">'+TX("சரிபார்த்தவர்","Verified by")+': '+esc(f.verBy||"")+' · '+esc(f.verAt)+'</div>':'')+
+      '<button type="button" data-vf="edit" data-id="'+esc(f.id)+'" style="'+BS+'">'+TX("பார் / திருத்து","Review / edit")+'</button>'+
+      (v?'<button type="button" data-vf="un" data-id="'+esc(f.id)+'" style="'+BS+'">'+TX("↺ நிலுவைக்கு மாற்று","↺ Back to pending")+'</button>':'<button type="button" data-vf="ok" data-id="'+esc(f.id)+'" style="'+BS+'">'+TX("✔ சரிபார்","✔ Verify")+'</button>')+
+      '<button type="button" data-vf="hist" data-id="'+esc(f.id)+'" style="'+BS+'">'+TX("🕘 வரலாறு","🕘 History")+'</button></div>';
+  }).join(""):'<p class="mut">'+(VF.anb.length?TX("இல்லை.","None."):TX("உங்களுக்கு இன்னும் அன்பியம் ஒதுக்கப்படவில்லை.","No anbiyam has been assigned to you yet."))+'</p>';
+  $("vfInfo").textContent=(VF.total?VF.off+1:0)+"–"+(VF.off+VF.fams.length)+" / "+VF.total;
+  $("vfPrev").disabled=VF.off<=0;$("vfNext").disabled=VF.off+VF.limit>=VF.total;
+  return true;
+}
+async function vfDo(act,id,st,okMsg){
+  var j=await call(act==="vfVerify"?{action:"vfVerify",id:id,status:st}:{action:act,id:id});
+  if(j&&j.ok){vfm(okMsg,"ok");await vfLoad(VF.off)}else vfm(errText(j),"bad");
+}
+function vfOk(f){   /* shows the full record first (same dialog as the admin), then asks for confirmation */
+  openVerify(f.id,f);
+}
+function vfUn(id){vfDo("vfVerify",id,"Pending",L("மீண்டும் சரிபார்ப்பு நிலுவைக்கு மாற்றப்பட்டது.","Set back to pending."))}
+
+/* ---- history of ONE family: who collected, who last modified, who verified + every logged change ---- */
+async function openHist(id,asVol){
+  var j=await call(asVol?{action:"vfHistory",id:id}:{action:"famHistory",admin:adminPw,id:id});
+  if(!(j&&j.ok)){(asVol?vfm:aMsg)(errText(j),"bad");return}
+  var row=function(k,v){return'<div class="hsd"><span class="mut">'+k+'</span><span>'+(v||"—")+'</span></div>'};
+  var h=row(TX("குடும்பத் தலைவர்","Head of family"),esc(j.head))+row(TX("அன்பியம்","Anbiyam"),esc(j.anbiyam))+row(TX("நிலை","Status"),verBadge({ver:j.ver}))+
+    '<div class="mb"><h3>'+TX("சேகரித்தவர்","Contributed by")+'</h3>'+row(TX("பெயர்","Name"),esc(j.collected.by)+(j.collected.mobile?" · "+esc(j.collected.mobile):""))+row(TX("தேதி","Date"),esc(j.collected.at))+'</div>'+
+    '<div class="mb"><h3>'+TX("கடைசியாகத் திருத்தியவர்","Last modified by")+'</h3>'+(j.modified?row(TX("பெயர்","Name"),esc(j.modified.by))+row(TX("நேரம்","Time"),esc(j.modified.at)):'<p class="mut" style="margin:0">'+TX("திருத்தம் இல்லை.","No modifications.")+'</p>')+'</div>'+
+    '<div class="mb"><h3>'+TX("சரிபார்த்தவர்","Verified by")+'</h3>'+(j.verified.by?row(TX("பெயர்","Name"),esc(j.verified.by))+row(TX("நேரம்","Time"),esc(j.verified.at)):'<p class="mut" style="margin:0">'+TX("இன்னும் சரிபார்க்கப்படவில்லை.","Not verified yet.")+'</p>')+'</div>'+
+    '<h3 style="margin:10px 0 4px;color:var(--pri)">'+TX("முழு மாற்றப் பதிவு","Full change log")+'</h3>'+
+    (j.log.length?'<div class="wide"><table class="dt"><thead><tr><th>'+TX("நேரம்","Time")+'</th><th>'+TX("நபர்","By")+'</th><th>'+TX("செயல்","Action")+'</th><th>'+TX("விவரம்","Details")+'</th></tr></thead><tbody>'+
+      j.log.map(function(r){return'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td style="white-space:normal;min-width:220px">'+esc(r[4])+'</td></tr>'}).join("")+'</tbody></table></div>':'<p class="mut">'+TX("பதிவுகள் இல்லை.","No entries.")+'</p>');
+  $("hsBody").innerHTML=h;$("hsm").classList.add("on");$("hsm").firstElementChild.scrollTop=0;$("hsClose").focus();
+}
+$("hsClose").onclick=function(){$("hsm").classList.remove("on")};
+$("hsm").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+
+/* ---- admin: give each anbiyam to a volunteer / reassign / revoke ---- */
+var ASG={anb:[],vols:[]};
+function asgM(t,c){msgBox("asMsg",t,c)}
+function asgBuild(){
+  if($("asList"))return;
+  $("aAsg").innerHTML='<div class="card"><div class="hd"><h2>'+TX("சரிபார்ப்பு ஒதுக்கீடு","Verification assignment")+'</h2><button id="asRef" type="button" class="sm">⟳ '+TX("புதுப்பி","Refresh")+'</button></div>'+
+    '<p class="mut" style="margin:0 0 8px">'+TX("ஒவ்வொரு அன்பியத்துக்கும் ஒரு தன்னார்வலரைத் தேர்ந்தெடுக்கவும். அவர் அந்த அன்பியத்தின் குடும்பங்களை மட்டுமே பார்த்து, திருத்தி, சரிபார்க்க முடியும். வேறொருவரைத் தேர்ந்தெடுத்தால் மாற்றப்படும்; 'ஒதுக்கீட்டை நீக்கு' அழுத்தினால் அவரது அணுகல் உடனே நிற்கும்.","Pick one volunteer for each anbiyam. He / she can see, correct and verify the families of that anbiyam only. Choosing another volunteer reassigns it; 'Revoke' stops the access at once.")+'</p>'+
+    '<div id="asMsg"></div><div id="asList"></div></div>';
+  $("asRef").onclick=asgLoad;
+  $("asList").onclick=async function(e){
+    var b=e.target.closest("button[data-as]");if(!b)return;
+    var id=b.dataset.id,a=ASG.anb.find(function(x){return x.id===id}),sel=$("asList").querySelector('select[data-as="'+id+'"]');if(!a)return;
+    var mob=b.dataset.as==="revoke"?"":sel.value;
+    if(b.dataset.as==="revoke"&&!confirm(L("'"+a.name+"' அன்பியத்தின் ஒதுக்கீட்டை நீக்கவா?","Revoke the assignment of '"+a.name+"'?")))return;
+    if(b.dataset.as==="set"&&!mob){asgM(L("தன்னார்வலரைத் தேர்ந்தெடுக்கவும்.","Choose a volunteer."),"bad");return}
+    var j=await call({action:"vaAssign",admin:adminPw,anbId:id,mobile:mob});
+    if(j&&j.ok){asgM(mob?L("ஒதுக்கப்பட்டது.","Assigned."):L("ஒதுக்கீடு நீக்கப்பட்டது.","Assignment revoked."),"ok");asgLoad(true)}else asgM(errText(j),"bad");
+  };
+}
+async function asgLoad(keepMsg){
+  asgBuild();
+  var j=await call({action:"vaList",admin:adminPw});
+  if(!(j&&j.ok)){asgM(errText(j),"bad");return}
+  if(keepMsg!==true)asgM("");
+  ASG.anb=j.anbiyams||[];ASG.vols=j.volunteers||[];
+  $("asList").innerHTML=ASG.anb.length?ASG.anb.map(function(a){
+    var opts='<option value="">'+TX("(தேர்வு செய்க)","(choose)")+'</option>'+ASG.vols.map(function(v){return'<option value="'+escA(v.mobile)+'"'+(v.mobile===a.mobile?' selected':'')+'>'+esc(v.name)+' · '+esc(v.mobile)+'</option>'}).join("");
+    return'<div class="list-item"><b>'+esc(a.name)+'</b>'+(a.active?'':' <span class="vbadge off">'+TX("செயலிழந்தது","Inactive")+'</span>')+
+      '<span class="mut">'+TX("நிலுவை","Pending")+': '+a.pending+' · '+TX("சரிபார்க்கப்பட்டது","Verified")+': '+a.verified+'</span>'+
+      '<div class="mut">'+(a.mobile?TX("ஒதுக்கப்பட்டவர்","Assigned to")+': <b style="display:inline">'+esc(a.vname)+'</b> · '+esc(a.mobile)+(a.at?' · '+esc(a.at):''):TX("ஒதுக்கப்படவில்லை","Not assigned"))+'</div>'+
+      '<div class="tools" style="margin-top:6px"><select data-as="'+esc(a.id)+'" style="min-width:200px">'+opts+'</select>'+
+      '<button type="button" class="sm p" data-as="set" data-id="'+esc(a.id)+'">'+(a.mobile?TX("மாற்றி ஒதுக்கு","Reassign"):TX("ஒதுக்கு","Assign"))+'</button>'+
+      (a.mobile?'<button type="button" class="sm" data-as="revoke" data-id="'+esc(a.id)+'">'+TX("ஒதுக்கீட்டை நீக்கு","Revoke")+'</button>':'')+'</div></div>';
+  }).join(""):'<p class="mut">'+TX("அன்பியங்கள் இல்லை.","No anbiyams.")+'</p>';
+}
+$("tV").onclick=function(){tab("V");vfLoad(0)};
+$("sK").onclick=function(){sub("K")};
+
+
+
 
 /* ================= VOLUNTEER LOGIN (gate) ================= */
 function gm(t,c){msgBox("gMsg",t,c||"bad")}
@@ -1069,7 +1392,7 @@ function showGate(t,c){
   $("gPw").value="";gm(t||"",c);
 }
 function enterApp(v){
-  VOL=v;SESSION=v.token;ctAccess();
+  VOL=v;SESSION=v.token;ctAccess();vfAccess();
   try{sessionStorage.setItem(SK,JSON.stringify(v))}catch(e){}
   $("gate").classList.add("hide");$("app").classList.remove("hide");setMode("vol");gateMode(false);
   $("whoName").textContent=v.name+" · "+v.mobile;$("whoBar").classList.remove("hide");gm("");
@@ -1077,7 +1400,7 @@ function enterApp(v){
   if(!hashDone){hashDone=true;openFromHash()}
 }
 function volLogout(why){
-  SESSION="";VOL=null;ctAccess();CT.fam=null;try{sessionStorage.removeItem(SK)}catch(e){}
+  SESSION="";VOL=null;ctAccess();vfAccess();CT.fam=null;try{sessionStorage.removeItem(SK)}catch(e){}
   showGate(why==="session"?errText({error:"session"}):"",why==="session"?"bad":"ok");
 }
 async function volLogin(){
@@ -1087,7 +1410,7 @@ async function volLogin(){
   $("gLogin").disabled=true;gm("");
   var j=await call({action:"login",mobile:mob,password:pw,device:(navigator.userAgent||"").slice(0,120)});
   $("gLogin").disabled=false;
-  if(j&&j.ok){$("gPw").value="";enterApp({token:j.token,name:j.name,mobile:j.mobile,contrib:j.contrib})}
+  if(j&&j.ok){$("gPw").value="";enterApp({token:j.token,name:j.name,mobile:j.mobile,contrib:j.contrib,vfy:j.vfy})}
   else gm(j&&j.error==="auth"?"அலைபேசி எண் அல்லது கடவுச்சொல் தவறு.":errText(j),"bad");
 }
 function enterAdmin(){
@@ -1098,7 +1421,7 @@ async function boot(){
   if(!v||!v.token)return;
   SESSION=v.token;gm("சரிபார்க்கிறது…","ok");
   var j=await call({action:"check"});
-  if(j&&j.ok){v.name=j.name;v.mobile=j.mobile;v.contrib=j.contrib;enterApp(v)}
+  if(j&&j.ok){v.name=j.name;v.mobile=j.mobile;v.contrib=j.contrib;v.vfy=j.vfy;enterApp(v)}
   else if(SESSION){SESSION="";try{sessionStorage.removeItem(SK)}catch(e){}gm(j&&j.error==="network"?errText(j):"","bad")}
 }
 $("gLogin").onclick=volLogin;
@@ -1596,7 +1919,7 @@ function setLang(l){
   try{localStorage.setItem("parishLang",LANG)}catch(e){}
   document.documentElement.lang=LANG;
   $("lTa").classList.toggle("on",LANG==="ta");$("lEn").classList.toggle("on",LANG==="en");
-  fillRel();trWalk(document.documentElement);
+  fillRel();trWalk(document.documentElement);if(GR.built)gInfo();
 }
 $("lTa").onclick=function(){setLang("ta")};$("lEn").onclick=function(){setLang("en")};
 
@@ -1990,6 +2313,14 @@ function ctOpts(cur){return[["None",TX("அணுகல் இல்லை","No 
 TX("பங்களிப்புகள் அணுகல்","Contributions access");TX("WhatsApp எண்","WhatsApp number");TX("💰 பங்களிப்புகள்","💰 Contributions");TX("அச்சிடு / PDF","Print / PDF");TX("மூடு","Close");
 $("vCt").innerHTML=ctOpts("None");
 
+TX("அட்டவணைப் பார்வை","Sheet view");TX("✔ சரிபார்ப்பு","✔ Verification");TX("சரிபார்ப்பு ஒதுக்கீடு","Verification assignment");TX("சேமித்து 'சரிபார்க்கப்பட்டது' எனக் குறி","Save and mark as Verified");TX("பதிவு வரலாறு","Record history");TX("🕘 வரலாறு","🕘 History");
+/* Sheet view: column headings and dropdown values arrive from the server in Tamil */
+[["முழு பெயர்","Full name"],["பாலினம்","Gender"],["பிறந்த தேதி","Date of birth"],["பிறந்த இடம்","Place of birth"],["திருமுழுக்கு தேதி","Baptism date"],["திருமுழுக்கு இடம்","Baptism place"],
+ ["புது நன்மை தேதி","First Communion date"],["புது நன்மை இடம்","First Communion place"],["உறுதி பூசுதல் தேதி","Confirmation date"],["உறுதி பூசுதல் இடம்","Confirmation place"],
+ ["திருமண நிலை","Marital status"],["திருமண/துறவற தேதி","Marriage / vows date"],["திருமண/துறவற இடம்","Marriage / vows place"],["உறுப்பினர் நிலை","Member status"],["இறந்த தேதி","Date of death"],
+ ["குடும்பத் தலைவருடன் உறவு முறை","Relationship to head"],["அன்பியம்","Anbiyam"],["குடும்பத் தலைவர்","Head of family"],["அலைபேசி எண்","Mobile number"],["முகவரி","Address"],["இருப்பிடம்","Location"],["அன்பியம் ID","Anbiyam ID"],
+ ["ஆண்","Male"],["பெண்","Female"],["மற்றவை","Other"],["உயிருடன்","Living"],["இறந்தவர்","Deceased"],["திருமணமாகாதவர்","Unmarried"],["திருமணமானவர்","Married"],["விதவை / மனைவியை இழந்தவர்","Widowed"],["துறவறம்","Religious life"]
+].forEach(function(p){TX(p[0],p[1])});
 addMember();renderList();setLang(LANG);if(!cardBoot())boot();
 </script>
 </body>
