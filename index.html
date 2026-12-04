@@ -623,13 +623,18 @@ body:not(.vfOn) #tV{display:none}
 }
 
 /* Enhanced Emoji & Icon Sizing */
+.pwwrap{position:relative}
+.pwwrap input{padding-right:44px}
+.pw{-webkit-text-security:disc;text-security:disc}
+.pw.show{-webkit-text-security:none;text-security:none}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:34px;padding:0;margin:0;border:0;background:none;box-shadow:none;font-size:1.15rem;line-height:1;cursor:pointer;opacity:.55;min-height:0}
 .church-corner{
   display:none;
   position:absolute;
   top:14px;
   right:16px;
-  width:56px;
-  height:56px;
+  width:88px;
+  height:88px;
   object-fit:cover;
   border-radius:50%;
   box-shadow:var(--sh-md);
@@ -638,7 +643,8 @@ body:not(.vfOn) #tV{display:none}
 }
 .wrap{position:relative}
 body:not(.gateMode) .church-corner{display:block}
-body:not(.gateMode) h1{padding-right:68px}
+body:not(.gateMode) h1{padding-right:100px;min-height:72px}
+@media(max-width:480px){.church-corner{width:72px;height:72px}body:not(.gateMode) h1{padding-right:84px;min-height:60px}}
 @media print{.church-corner{display:none!important}}
 .ico, .emoji, .icon{
   font-size:1.55em;
@@ -832,9 +838,9 @@ h2 .ico{
 <h2><span class="ico">👤</span> தன்னார்வலர் உள்நுழைவு</h2>
 <p class="mut" style="margin:0 0 4px">அலைபேசி எண்ணையும் கடவுச்சொல்லையும் உள்ளிட்டு உள்நுழையவும். கணக்கு இல்லையெனில் நிர்வாகியைத் தொடர்பு கொள்ளவும்.</p>
 <label for="gMob">அலைபேசி எண்</label>
-<input id="gMob" type="tel" inputmode="numeric" autocomplete="username">
+<input id="gMob" type="tel" inputmode="numeric" autocomplete="off">
 <label for="gPw">கடவுச்சொல்</label>
-<input id="gPw" type="password" autocomplete="current-password">
+<input id="gPw" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div id="gMsg"></div>
 <button id="gLogin" class="p" type="button" style="width:100%;margin-top:12px">உள்நுழை</button>
 <button id="gAdmin" class="link" type="button" style="margin-top:10px;color:var(--mut)">🔐 நிர்வாகி உள்நுழைவு</button>
@@ -842,9 +848,9 @@ h2 .ico{
 <div id="app" class="hide">
 <div id="whoBar" class="card noprint hide"><div class="hd" style="align-items:center"><span><span class="ico">👤</span> <b id="whoName"></b></span><span><button id="vPwOpen" class="sm" type="button"><span class="ico">🔑</span> கடவுச்சொல் மாற்று</button> <button id="vOut" class="sm" type="button"><span class="ico">🚪</span> வெளியேறு</button></span></div></div>
 <div id="vpCard" class="card noprint hide"><h2><span class="ico">🔑</span> கடவுச்சொல் மாற்று</h2>
-<label for="vpCur">தற்போதைய கடவுச்சொல்</label><input id="vpCur" type="password" autocomplete="current-password">
-<label for="vpNew">புதிய கடவுச்சொல்</label><input id="vpNew" type="password" autocomplete="new-password">
-<label for="vpNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="vpNew2" type="password" autocomplete="new-password">
+<label for="vpCur">தற்போதைய கடவுச்சொல்</label><input id="vpCur" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="vpNew">புதிய கடவுச்சொல்</label><input id="vpNew" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="vpNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="vpNew2" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div id="vpMsg"></div>
 <button id="vpBtn" class="p" type="button" style="width:100%;margin-top:12px">கடவுச்சொல்லை மாற்று</button>
 <button id="vpCancel" class="link" type="button" style="margin-top:8px;color:var(--mut)">ரத்து செய்</button></div>
@@ -891,7 +897,7 @@ h2 .ico{
 <div class="church-logo-wrap"><img src="Church.jpg" alt="Sentharapatti Parish Church" class="church-logo"></div>
 <h2><span class="ico">🔐</span> நிர்வாகி உள்நுழைவு</h2>
 <label for="apw">கடவுச்சொல்</label>
-<input id="apw" type="password" autocomplete="off">
+<input id="apw" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button id="alogin" class="p" type="button" style="width:100%;margin-top:12px">உள்நுழை</button>
 <button id="aBack" class="link" type="button" style="margin-top:10px;color:var(--mut)">← தன்னார்வலர் உள்நுழைவு</button>
 </div>
@@ -908,9 +914,9 @@ h2 .ico{
 <button id="adl" type="button" style="width:100%;margin-top:12px">CSV பதிவிறக்கம்</button>
 </div>
 <div class="card noprint"><details><summary>கடவுச்சொல்லை மாற்று</summary>
-<label for="pwCur">தற்போதைய கடவுச்சொல்</label><input id="pwCur" type="password" autocomplete="off">
-<label for="pwNew">புதிய கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)</label><input id="pwNew" type="password" autocomplete="new-password">
-<label for="pwNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="pwNew2" type="password" autocomplete="new-password">
+<label for="pwCur">தற்போதைய கடவுச்சொல்</label><input id="pwCur" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="pwNew">புதிய கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)</label><input id="pwNew" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="pwNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="pwNew2" type="text" class="pw" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div id="pwMsg"></div>
 <button id="pwBtn" class="p" type="button" style="width:100%;margin-top:12px">கடவுச்சொல்லை மாற்று</button>
 </details></div>
@@ -1041,7 +1047,7 @@ h2 .ico{
 <div class="acts"><button id="fcTog" type="button" class="sm">📇 அட்டைப் பார்வை</button><button id="fcPrint" type="button" class="p">அச்சிடு / PDF</button><button id="fcPrintMatrix" type="button" class="sm">🖨 Matrix அச்சிடு</button><button id="fcClose" type="button">மூடு</button></div>
 </div></div></div>
 <script>
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxI6ecYIEg51LPrpsbmIBedSS_nCCbmzozYsdWKiOS9Wxq8hZYdB71rZABS3vFJAatR2w/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyKYCMPdSyP4c3ETLxaGQ1iJb2ZDgXqYCmP3ztRomLNF3ljXjarDKIjAlR4V6I5AirDzw/exec";
 var F=[["name","முழு பெயர்","text"],["gender","பாலினம்","sel",["ஆண்","பெண்","மற்றவை"]],["rel","குடும்பத் தலைவருடன் உறவு முறை","combo"],["status","உறுப்பினர் நிலை","sel",["உயிருடன்","இறந்தவர்"]],["dDate","இறந்த தேதி","date"],["dob","பிறந்த தேதி","date"],["pob","பிறந்த இடம்","text"],["bDate","திருமுழுக்கு பெற்ற தேதி","date"],["bPlace","திருமுழுக்கு பெற்ற பங்கு / இடம்","text"],["cDate","புது நன்மை பெற்ற தேதி","date"],["cPlace","புது நன்மை பெற்ற பங்கு / இடம்","text"],["kDate","உறுதி பூசுதல் பெற்ற தேதி","date"],["kPlace","உறுதி பூசுதல் பெற்ற பங்கு / இடம்","text"],["marital","திருமண நிலை","sel",["திருமணமாகாதவர்","திருமணமானவர்","விதவை / மனைவியை இழந்தவர்","துறவறம்"]],["mDate","திருமண / துறவற தேதி","date"],["mPlace","திருமணம் / துறவற இடம்","text"]];
 var REL=[["Mother","அம்மா"],["Father","அப்பா"],["Brother","சகோதரன்"],["Sister","சகோதரி"],["Son","மகன்"],["Daughter","மகள்"],["Husband","கணவர்"],["Wife","மனைவி"],["Grandfather","தாத்தா"],["Grandmother","பாட்டி"],["Grandson","பேரன்"],["Granddaughter","பேத்தி"],["Father-in-law","மாமனார்"],["Mother-in-law","மாமியார்"],["Brother-in-law","மைத்துனர்"],["Sister-in-law","மைத்துனி"]];
 function fillRel(){$("relList").innerHTML=REL.map(function(r){return'<option value="'+r[0]+'" label="'+(LANG==="en"?r[0]:r[1])+'"></option>'}).join("")}
@@ -1523,17 +1529,17 @@ function renderAnbi(){
       }
     });
   });
-  var ks=Object.keys(st),mx=Math.max.apply(null,ks.map(function(k){return st[k].m}).concat([1])),tot=blank(),out=[];
+  var ks=Object.keys(st),mx=Math.max.apply(null,ks.map(function(k){return st[k].l}).concat([1])),tot=blank(),out=[];
   var pairs=ks.map(function(k){
     var kk=k==="—"?null:k,o=st[k];
     return '<div class="hb pair'+(kk&&kk===dashAnb?' sel':'')+'"'+(kk!=null?' data-anb="'+encodeURIComponent(kk)+'"':'')+'>'
       +'<div class="l">'+esc(k==="—"?k:anbNameOf(k))+'</div>'
       +'<div class="bars">'
-        +'<div class="bar-line"><div class="t"><i class="b1" style="width:'+Math.round(o.m*100/mx)+'%"></i></div><div class="n">'+o.m+' '+tx("உறுப்பினர்")+'</div></div>'
+        +'<div class="bar-line"><div class="t"><i class="b1" style="width:'+Math.round(o.l*100/mx)+'%"></i></div><div class="n">'+o.l+' '+tx("உறுப்பினர்")+'</div></div>'
         +'<div class="bar-line"><div class="t"><i class="b2" style="width:'+Math.round(o.f*100/mx)+'%"></i></div><div class="n">'+o.f+' '+tx("குடும்பம்")+'</div></div>'
       +'</div></div>';
   }).join("");
-  var h='<p class="mut">'+tx("நீலம் = உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).")+'</p>'+pairs;
+  var h='<p class="mut">'+tx("நீலம் = உயிருடன் உள்ள உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).")+'</p>'+pairs;
   var th='<div class="wide"><table class="dt anbi-dt"><thead>'
     +'<tr><th rowspan="2">'+tx("அன்பியம்")+'</th>'
     +'<th rowspan="2" class="th-grp-fam">'+tx("குடும்பங்கள்")+'</th>'
@@ -2549,7 +2555,7 @@ var PH=[ /* phrases inside longer text */
 ["வடிகட்டி:","Filter:"],["அன்பியம் வரைபடம் அனைத்து அன்பியங்களையும் காட்டும்; மற்ற பகுதிகள் இந்த அன்பியத்திற்கு மட்டும்.","the Anbiyam chart shows all anbiyams; the other sections show only this one."],
 ["எல்லா அன்பியங்களும்","All anbiyams"],["புதுப்பிக்கப்பட்ட நேரம்:","Last updated:"],
 ["அன்பியம் சுருக்க அட்டவணை","Anbiyam Summary Matrix"],["வயதுப் பிரிவு","Age Group"],
-["நீலம் = உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).","Blue = members, gold = families. Tap an anbiyam to filter (tap again to clear)."],
+["நீலம் = உயிருடன் உள்ள உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).","Blue = living members (deceased excluded), gold = families. Tap an anbiyam to filter (tap again to clear)."],
 ["புதிய குடும்பப் பதிவுகள் (கடந்த 12 மாதம்)","New family records (last 12 months)"],["பதிவு தேதி தரவு இல்லை.","No registration date data."],
 ["குடும்ப அளவு (உறுப்பினர் எண்ணிக்கை)","Family size (number of members)"],
 ["உயிருடன் உள்ளவர்கள் மட்டும்:","Living members only:"],["வயது – பாலினம் (10 ஆண்டு இடைவெளி)","Age – gender (10-year bands)"],
@@ -3113,6 +3119,33 @@ TX("அட்டவணைப் பார்வை","Sheet view");TX("✔ சர
  ["குடும்பத் தலைவருடன் உறவு முறை","Relationship to head"],["அன்பியம்","Anbiyam"],["குடும்பத் தலைவர்","Head of family"],["அலைபேசி எண்","Mobile number"],["முகவரி","Address"],["இருப்பிடம்","Location"],["அன்பியம் ID","Anbiyam ID"],
  ["ஆண்","Male"],["பெண்","Female"],["மற்றவை","Other"],["உயிருடன்","Living"],["இறந்தவர்","Deceased"],["திருமணமாகாதவர்","Unmarried"],["திருமணமானவர்","Married"],["விதவை / மனைவியை இழந்தவர்","Widowed"],["துறவறம்","Religious life"]
 ].forEach(function(p){TX(p[0],p[1])});
+/* password fields: masked text inputs (so the browser never offers to save them) with a show / hide eye */
+(function(){
+  var native=!(window.CSS&&CSS.supports&&(CSS.supports("-webkit-text-security","disc")||CSS.supports("text-security","disc")));
+  Array.prototype.forEach.call(document.querySelectorAll("input.pw"),function(inp){
+    var w=document.createElement("div");w.className="pwwrap";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+    if(native)inp.type="password";
+    var b=document.createElement("button");b.type="button";b.className="pweye noprint";b.textContent="👁";b.setAttribute("aria-label","Show / hide password");b.setAttribute("aria-pressed","false");
+    b.onclick=function(){
+      var show=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",show?"true":"false");b.style.opacity=show?"1":".55";
+      if(native)inp.type=show?"text":"password";else inp.classList.toggle("show",show);
+    };
+    w.appendChild(b);
+  });
+})();
+/* auto-logout after 10 minutes without activity */
+(function(){
+  var IDLE=10*60*1000,last=Date.now();
+  function touch(){last=Date.now()}
+  ["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(function(e){document.addEventListener(e,touch,{passive:true,capture:true})});
+  function chk(){
+    if(Date.now()-last<IDLE)return;
+    if(adminPw){adminLogout();touch();aMsg("");gm("10 நிமிடம் செயல்பாடு இல்லாததால் தானாக வெளியேற்றப்பட்டது.","bad")}
+    else if(SESSION){volLogout("");touch();gm("10 நிமிடம் செயல்பாடு இல்லாததால் தானாக வெளியேற்றப்பட்டது.","bad")}
+    else touch();
+  }
+  setInterval(chk,15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
+})();
 addMember();renderList();setLang(LANG);if(!cardBoot())boot();
 </script>
 </body>
