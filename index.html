@@ -601,6 +601,85 @@ body:not(.vfOn) #tV{display:none}
   gap:8px;
   align-items:center
 }
+
+/* Anbiyam Dashboard Table & Border Boxes */
+.anbi-dt th.th-grp-gender{
+  background:rgba(30,58,138,.1)!important;
+  color:var(--pri)!important;
+  font-weight:700!important;
+  border-left:2px solid var(--pri)!important;
+  border-right:2px solid var(--pri)!important;
+  border-top:2px solid var(--pri)!important;
+  text-align:center
+}
+.anbi-dt th.th-grp-age{
+  background:rgba(217,119,6,.1)!important;
+  color:var(--acc)!important;
+  font-weight:700!important;
+  border-left:2px solid var(--acc)!important;
+  border-right:2px solid var(--acc)!important;
+  border-top:2px solid var(--acc)!important;
+  text-align:center
+}
+.anbi-dt th.col-grp-gender,.anbi-dt td.col-grp-gender{
+  background:rgba(30,58,138,.025);
+  text-align:center
+}
+.anbi-dt tr th.col-grp-gender:first-of-type,.anbi-dt tr td.col-grp-gender-first,.anbi-dt tr th.col-grp-gender-first{
+  border-left:2px solid var(--pri)!important
+}
+.anbi-dt tr th.col-grp-gender:nth-of-type(3),.anbi-dt tr td.col-grp-gender-last,.anbi-dt tr th.col-grp-gender-last{
+  border-right:2px solid var(--pri)!important
+}
+.anbi-dt th.col-grp-age,.anbi-dt td.col-grp-age{
+  background:rgba(217,119,6,.025);
+  text-align:center
+}
+.anbi-dt tr th.col-grp-age:nth-of-type(4),.anbi-dt tr td.col-grp-age-first,.anbi-dt tr th.col-grp-age-first{
+  border-left:2px solid var(--acc)!important
+}
+.anbi-dt tr th.col-grp-age:last-of-type,.anbi-dt tr td.col-grp-age-last,.anbi-dt tr th.col-grp-age-last{
+  border-right:2px solid var(--acc)!important
+}
+.anbi-dt tbody tr:last-child td{
+  border-bottom:2px solid var(--line)
+}
+
+/* Paired horizontal graph bars per Anbiyam */
+.hb.pair{
+  display:grid;
+  grid-template-columns:minmax(80px,32%) 1fr;
+  gap:10px;
+  align-items:center;
+  margin:6px 0;
+  padding:6px 8px;
+  border-radius:var(--r-sm);
+  border-bottom:1px solid var(--line);
+  transition:background .15s ease
+}
+.hb.pair:last-child{border-bottom:none}
+.hb.pair:hover{background:var(--mbg)}
+.hb.pair .l{font-weight:600;font-size:.88rem;line-height:1.35}
+.hb.pair .bars{display:flex;flex-direction:column;gap:3px;width:100%}
+.hb.pair .bar-line{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.hb.pair .bar-line .t{background:var(--line);border-radius:var(--r-pill);height:9px;overflow:hidden}
+.hb.pair .bar-line .t i{display:block;height:100%;border-radius:var(--r-pill);min-width:2px;transition:width .4s ease}
+.hb.pair .bar-line .n{color:var(--mut);font-size:.78rem;font-weight:600;min-width:76px;text-align:right;white-space:nowrap}
+
+/* Matrix Table Styling */
+.fmatrix{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0}
+.fmatrix th,.fmatrix td{padding:8px 10px;border:1px solid var(--line);text-align:left}
+.fmatrix th{background:var(--mbg);color:var(--pri);font-weight:700;font-size:.8rem;white-space:nowrap}
+.fmatrix tr:nth-child(even) td{background:rgba(0,0,0,0.015)}
+
+@media print{
+  body.matrixprint .fcard-items{display:none!important}
+  body.matrixprint .fmatrix-print-only,body.matrixprint .fmatrix-wrap{display:block!important}
+  body:not(.matrixprint) .fmatrix-print-only{display:none!important}
+  .fmatrix{width:100%;border-collapse:collapse;font-size:11px}
+  .fmatrix th,.fmatrix td{border:1px solid #444!important;padding:4px 6px;text-align:left}
+  .fmatrix th{background:#eee!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body class="gateMode">
@@ -609,7 +688,7 @@ body:not(.vfOn) #tV{display:none}
 <h1 id="hGate">Sentharapatti Parish Family</h1>
 <h1 id="hMain">எங்கள் பங்கு – குடும்பத் தகவல் பதிவு</h1>
 <p class="sub" id="subMain">உங்கள் குடும்பத்தின் விவரங்களை நிரப்பி சமர்ப்பிக்கவும்.</p>
-<div id="cardView" class="hide"><div id="cvBody"></div><div class="acts noprint" style="margin-top:12px"><button id="cvPrint" type="button">அச்சிடு / PDF</button></div></div>
+<div id="cardView" class="hide"><div id="cvBody"></div><div class="acts noprint" style="margin-top:14px"><button id="cvTog" type="button" class="sm">📊 Matrix பார்வை</button><button id="cvPrint" type="button" class="p">அச்சிடு / PDF</button><button id="cvPrintMatrix" type="button" class="sm">🖨 Matrix அச்சிடு</button></div></div>
 <div id="gate" class="card">
 <h2>தன்னார்வலர் உள்நுழைவு</h2>
 <p class="mut" style="margin:0 0 4px">அலைபேசி எண்ணையும் கடவுச்சொல்லையும் உள்ளிட்டு உள்நுழையவும். கணக்கு இல்லையெனில் நிர்வாகியைத் தொடர்பு கொள்ளவும்.</p>
@@ -681,7 +760,6 @@ body:not(.vfOn) #tV{display:none}
 <div id="aRec" class="hide">
 <div class="card">
 <h2>அனைத்துப் பதிவுகள் (<span id="acnt">0</span>)</h2>
-<div id="aBy" class="mut" style="margin:8px 0"></div>
 <div id="aStat" class="mut" style="margin:0 0 8px"></div>
 <div class="tools noprint" style="margin-bottom:8px"><select id="aVer" aria-label="சரிபார்ப்பு நிலை"><option value="">அனைத்தும்</option><option value="Pending">சரிபார்ப்பு நிலுவை</option><option value="Verified">சரிபார்க்கப்பட்டது</option></select><select id="aAnbF" aria-label="அன்பியம்"><option value="">எல்லா அன்பியங்களும்</option></select></div>
 <div class="tools noprint"><input id="aq" type="text" placeholder="பெயர் / அன்பியம் / எண் மூலம் தேடுக" style="flex:1 1 200px"><button id="aSearch" type="button" class="sm">தேடு</button></div>
@@ -816,10 +894,10 @@ body:not(.vfOn) #tV{display:none}
 <div class="acts" style="justify-content:flex-start"><button id="fcWa" type="button" class="p">WhatsApp</button><button id="fcSms" type="button">SMS</button><button id="fcCopy" type="button">இணைப்பை நகலெடு</button></div>
 </div>
 <p class="mut" style="margin:10px 0 0">இந்த இணைப்பை வைத்திருப்பவர் இந்தக் குடும்ப அட்டையைப் பார்க்கலாம். இணைப்பு நீங்கள் தேர்ந்தெடுத்த நாட்கள் வரை மட்டுமே செயல்படும். புதிய இணைப்பு உருவாக்கினால் பழைய இணைப்பு செயலிழக்கும்.</p>
-<div class="acts"><button id="fcPrint" type="button">அச்சிடு / PDF</button><button id="fcClose" type="button">மூடு</button></div>
+<div class="acts"><button id="fcTog" type="button" class="sm">📊 Matrix பார்வை</button><button id="fcPrint" type="button" class="p">அச்சிடு / PDF</button><button id="fcPrintMatrix" type="button" class="sm">🖨 Matrix அச்சிடு</button><button id="fcClose" type="button">மூடு</button></div>
 </div></div></div>
 <script>
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxI6ecYIEg51LPrpsbmIBedSS_nCCbmzozYsdWKiOS9Wxq8hZYdB71rZABS3vFJAatR2w/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyKYCMPdSyP4c3ETLxaGQ1iJb2ZDgXqYCmP3ztRomLNF3ljXjarDKIjAlR4V6I5AirDzw/exec";
 var F=[["name","முழு பெயர்","text"],["gender","பாலினம்","sel",["ஆண்","பெண்","மற்றவை"]],["rel","குடும்பத் தலைவருடன் உறவு முறை","combo"],["status","உறுப்பினர் நிலை","sel",["உயிருடன்","இறந்தவர்"]],["dDate","இறந்த தேதி","date"],["dob","பிறந்த தேதி","date"],["pob","பிறந்த இடம்","text"],["bDate","திருமுழுக்கு பெற்ற தேதி","date"],["bPlace","திருமுழுக்கு பெற்ற பங்கு / இடம்","text"],["cDate","புது நன்மை பெற்ற தேதி","date"],["cPlace","புது நன்மை பெற்ற பங்கு / இடம்","text"],["kDate","உறுதி பூசுதல் பெற்ற தேதி","date"],["kPlace","உறுதி பூசுதல் பெற்ற பங்கு / இடம்","text"],["marital","திருமண நிலை","sel",["திருமணமாகாதவர்","திருமணமானவர்","விதவை / மனைவியை இழந்தவர்","துறவறம்"]],["mDate","திருமண / துறவற தேதி","date"],["mPlace","திருமணம் / துறவற இடம்","text"]];
 var REL=[["Mother","அம்மா"],["Father","அப்பா"],["Brother","சகோதரன்"],["Sister","சகோதரி"],["Son","மகன்"],["Daughter","மகள்"],["Husband","கணவர்"],["Wife","மனைவி"],["Grandfather","தாத்தா"],["Grandmother","பாட்டி"],["Grandson","பேரன்"],["Granddaughter","பேத்தி"],["Father-in-law","மாமனார்"],["Mother-in-law","மாமியார்"],["Brother-in-law","மைத்துனர்"],["Sister-in-law","மைத்துனி"]];
 function fillRel(){$("relList").innerHTML=REL.map(function(r){return'<option value="'+r[0]+'" label="'+(LANG==="en"?r[0]:r[1])+'"></option>'}).join("")}
@@ -1103,7 +1181,6 @@ function verBadge(f){var v=f.ver==="Verified";return'<span class="vbadge '+(v?'o
 function renderAdmin(){
   var c=PG.counts;
   $("acnt").textContent=c.all;
-  $("aBy").innerHTML=PG.by.length?'<div><b>சேகரிப்பவர் வாரியாக:</b></div>'+PG.by.map(function(x){return'<div>'+esc(x[0])+' – '+x[1]+'</div>'}).join(""):"";
   $("aStat").textContent="சரிபார்ப்பு நிலுவை: "+c.pending+" · சரிபார்க்கப்பட்டது: "+c.verified;
   $("alist").innerHTML=pageFams.length?pageFams.map(function(f){
     var ms=f.members||[],dead=ms.filter(function(x){return x.status===DEAD}).length,v=f.ver==="Verified";
@@ -1279,24 +1356,60 @@ function renderKpi(){
 }
 
 function renderAnbi(){
-  var st={},blank=function(){return{f:0,m:0,l:0,d:0,c:0,s:0}};
+  var st={},blank=function(){return{f:0,m:0,l:0,male:0,female:0,other:0,c:0,ad:0,s:0}};
   anbList().forEach(function(n){st[n]=blank()});
   fams.forEach(function(f){
     var a=akey(f)||"—",o=st[a]||(st[a]=blank());o.f++;
-    (f.members||[]).forEach(function(m){o.m++;if(m.status===DEAD){o.d++;return}o.l++;var b=pd(m.dob);if(b){var g=ageOf(b,T);if(g>=0&&g<=12)o.c++;if(g>=60)o.s++}});
+    (f.members||[]).forEach(function(m){
+      o.m++;
+      if(m.status===DEAD)return;
+      o.l++;
+      if(m.gender==="ஆண்")o.male++;
+      else if(m.gender==="பெண்")o.female++;
+      else o.other++;
+
+      var b=pd(m.dob);
+      if(b){
+        var g=ageOf(b,T);
+        if(g>=0&&g<=12)o.c++;
+        else if(g>=60)o.s++;
+        else o.ad++;
+      }else{
+        o.ad++;
+      }
+    });
   });
-  var ks=Object.keys(st),mx=Math.max.apply(null,ks.map(function(k){return st[k].m}).concat([1])),rows=[],tot=blank(),out=[];
-  ks.forEach(function(k){var kk=k==="—"?null:k;rows.push({l:k==="—"?k:anbNameOf(k),v:st[k].m,t:st[k].m+" உறுப்பினர்",k:kk,c:"b1"});rows.push({l:"",v:st[k].f,t:st[k].f+" குடும்பம்",k:kk,c:"b2"})});
-  var h='<p class="mut">நீலம் = உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).</p>'+hb(rows,mx);
-  h+='<div class="wide" style="margin-top:12px"><table class="dt"><thead><tr><th>அன்பியம்</th><th>குடும்பங்கள்</th><th>உறுப்பினர்</th><th>உயிருடன்</th><th>இறந்தவர்</th><th>குழந்தைகள் 0–12</th><th>முதியோர் 60+</th></tr></thead><tbody>';
+  var ks=Object.keys(st),mx=Math.max.apply(null,ks.map(function(k){return st[k].m}).concat([1])),tot=blank(),out=[];
+  var pairs=ks.map(function(k){
+    var kk=k==="—"?null:k,o=st[k];
+    return '<div class="hb pair'+(kk&&kk===dashAnb?' sel':'')+'"'+(kk!=null?' data-anb="'+encodeURIComponent(kk)+'"':'')+'>'
+      +'<div class="l">'+esc(k==="—"?k:anbNameOf(k))+'</div>'
+      +'<div class="bars">'
+        +'<div class="bar-line"><div class="t"><i class="b1" style="width:'+Math.round(o.m*100/mx)+'%"></i></div><div class="n">'+o.m+' '+tx("உறுப்பினர்")+'</div></div>'
+        +'<div class="bar-line"><div class="t"><i class="b2" style="width:'+Math.round(o.f*100/mx)+'%"></i></div><div class="n">'+o.f+' '+tx("குடும்பம்")+'</div></div>'
+      +'</div></div>';
+  }).join("");
+  var h='<p class="mut">'+tx("நீலம் = உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).")+'</p>'+pairs;
+  h+='<div class="wide" style="margin-top:14px"><table class="dt anbi-dt"><thead>'
+    +'<tr><th rowspan="2">'+tx("அன்பியம்")+'</th><th rowspan="2">'+tx("குடும்பங்கள்")+'</th><th rowspan="2">'+tx("உயிருடன்")+'</th>'
+    +'<th colspan="3" class="th-grp-gender">'+tx("பாலினம்")+'</th>'
+    +'<th colspan="3" class="th-grp-age">'+tx("வயது")+'</th></tr>'
+    +'<tr><th class="col-grp-gender col-grp-gender-first">'+tx("ஆண்")+'</th><th class="col-grp-gender">'+tx("பெண்")+'</th><th class="col-grp-gender col-grp-gender-last">'+tx("மற்றவை")+'</th>'
+    +'<th class="col-grp-age col-grp-age-first">'+tx("குழந்தைகள் 0–12")+'</th><th class="col-grp-age">'+tx("பெரியவர் 13–59")+'</th><th class="col-grp-age col-grp-age-last">'+tx("முதியோர் 60+")+'</th></tr>'
+    +'</thead><tbody>';
   ks.forEach(function(k){
     var o=st[k];for(var q in o)tot[q]+=o[q];
-    out.push([k==="—"?k:anbNameOf(k),o.f,o.m,o.l,o.d,o.c,o.s]);
-    h+='<tr'+(k!=="—"?' data-anb="'+encodeURIComponent(k)+'"':'')+((k===dashAnb)?' class="sel"':'')+'><td>'+esc(k==="—"?k:anbNameOf(k))+'</td><td>'+o.f+'</td><td>'+o.m+'</td><td>'+o.l+'</td><td>'+o.d+'</td><td>'+o.c+'</td><td>'+o.s+'</td></tr>';
+    out.push([k==="—"?k:anbNameOf(k),o.f,o.l,o.male,o.female,o.other,o.c,o.ad,o.s]);
+    h+='<tr'+(k!=="—"?' data-anb="'+encodeURIComponent(k)+'"':'')+((k===dashAnb)?' class="sel"':'')+'>'
+      +'<td><b>'+esc(k==="—"?k:anbNameOf(k))+'</b></td><td>'+o.f+'</td><td><b>'+o.l+'</b></td>'
+      +'<td class="col-grp-gender col-grp-gender-first">'+o.male+'</td><td class="col-grp-gender">'+o.female+'</td><td class="col-grp-gender col-grp-gender-last">'+o.other+'</td>'
+      +'<td class="col-grp-age col-grp-age-first">'+o.c+'</td><td class="col-grp-age">'+o.ad+'</td><td class="col-grp-age col-grp-age-last">'+o.s+'</td></tr>';
   });
-  h+='<tr><th>மொத்தம்</th><th>'+tot.f+'</th><th>'+tot.m+'</th><th>'+tot.l+'</th><th>'+tot.d+'</th><th>'+tot.c+'</th><th>'+tot.s+'</th></tr></tbody></table></div>';
-  out.push(["மொத்தம்",tot.f,tot.m,tot.l,tot.d,tot.c,tot.s]);
-  X.anbi={h:["அன்பியம்","குடும்பங்கள்","உறுப்பினர்","உயிருடன்","இறந்தவர்","குழந்தைகள் 0-12","முதியோர் 60+"],r:out};
+  h+='<tr style="font-weight:700"><th>'+tx("மொத்தம்")+'</th><th>'+tot.f+'</th><th>'+tot.l+'</th>'
+    +'<th class="col-grp-gender col-grp-gender-first">'+tot.male+'</th><th class="col-grp-gender">'+tot.female+'</th><th class="col-grp-gender col-grp-gender-last">'+tot.other+'</th>'
+    +'<th class="col-grp-age col-grp-age-first">'+tot.c+'</th><th class="col-grp-age">'+tot.ad+'</th><th class="col-grp-age col-grp-age-last">'+tot.s+'</th></tr></tbody></table></div>';
+  out.push([tx("மொத்தம்"),tot.f,tot.l,tot.male,tot.female,tot.other,tot.c,tot.ad,tot.s]);
+  X.anbi={h:[tx("அன்பியம்"),tx("குடும்பங்கள்"),tx("உயிருடன்"),tx("ஆண்"),tx("பெண்"),tx("மற்றவை"),tx("குழந்தைகள் 0-12"),tx("பெரியவர் 13-59"),tx("முதியோர் 60+")],r:out};
   $("dAnbi").innerHTML=h;
 }
 
@@ -2067,16 +2180,54 @@ function cardMsg(head,link){return"வணக்கம்! "+head+" குடு�
 function waUrl(num,msg){return"https://wa.me/"+(num||"")+"?text="+encodeURIComponent(msg)}
 function smsUrl(num,msg){return"sms:"+(num?"+"+num:"")+"?&body="+encodeURIComponent(msg)}
 function fk(k,vHtml){return vHtml?'<div class="fk"><span class="k">'+esc(k)+'</span><span class="v">'+vHtml+'</span></div>':""}
-function cardHtml(c){   /* the card itself - used by the admin preview and by the public link */
-  var loc=String(c.loc||""),ms=c.members||[];
+function cardMatrixHtml(c, ms){
+  var h='<div class="wide fmatrix-wrap" style="margin-top:14px"><table class="fmatrix">'
+    +'<thead><tr>'
+    +'<th style="width:36px">#</th>'
+    +'<th>'+tx("முழு பெயர்")+'</th>'
+    +'<th>'+tx("உறவு முறை")+'</th>'
+    +'<th>'+tx("பாலினம்")+'</th>'
+    +'<th>'+tx("பிறந்த தேதி")+'</th>'
+    +'<th>'+tx("திருமுழுக்கு")+'</th>'
+    +'<th>'+tx("புது நன்மை")+'</th>'
+    +'<th>'+tx("உறுதி பூசுதல்")+'</th>'
+    +'<th>'+tx("திருமண நிலை")+'</th>'
+    +'</tr></thead><tbody>';
+  ms.forEach(function(m, i){
+    var dob=pd(m.dob),bDate=pd(m.bDate),cDate=pd(m.cDate),kDate=pd(m.kDate);
+    var bPlace=m.bPlace||"",cPlace=m.cPlace||"",kPlace=m.kPlace||"";
+    h+='<tr>'
+      +'<td><b>'+(i+1)+'</b></td>'
+      +'<td><b>'+esc(m.name||"")+'</b></td>'
+      +'<td>'+esc(relLabel(m.rel||(i===0?"Head":"")))+'</td>'
+      +'<td>'+esc(m.gender||"—")+'</td>'
+      +'<td>'+esc(dob?fd(dob):m.dob||"—")+'</td>'
+      +'<td>'+esc((bDate?fd(bDate):m.bDate||"")+(bPlace?" ("+bPlace+")":""))+(m.bDate||bPlace?"":"—")+'</td>'
+      +'<td>'+esc((cDate?fd(cDate):m.cDate||"")+(cPlace?" ("+cPlace+")":""))+(m.cDate||cPlace?"":"—")+'</td>'
+      +'<td>'+esc((kDate?fd(kDate):m.kDate||"")+(kPlace?" ("+kPlace+")":""))+(m.kDate||kPlace?"":"—")+'</td>'
+      +'<td>'+esc(m.marital||"—")+'</td>'
+      +'</tr>';
+  });
+  h+='</tbody></table></div>';
+  return h;
+}
+function cardHtml(c, viewMode){   /* the card itself - deceased members excluded */
+  var loc=String(c.loc||""),ms=(c.members||[]).filter(function(m){return m.status!==DEAD});
   var h='<div class="fcard"><div class="fch"><div class="fct">குடும்ப அட்டை</div><div class="fcs">'+esc($("hGate").textContent)+'</div>'+(c.ver==="Verified"?'<span class="fcv">✔ சரிபார்க்கப்பட்டது</span>':'')+'</div><div class="fcb">';
   h+=fk("குடும்பத் தலைவர்",esc(c.head))+fk("அன்பியம்",esc(c.anbiyam))+fk("அலைபேசி எண்",esc(c.phone))+fk("முகவரி",esc(c.addr))
     +fk("இருப்பிடம்",/^https?:\/\//i.test(loc)?'<a href="'+escA(loc)+'" target="_blank" rel="noopener">📍 Google Maps</a>':esc(loc))+fk("உறுப்பினர்கள்",String(ms.length));
-  ms.forEach(function(m,i){
-    h+='<div class="fm"><h3>'+(i+1)+'. '+esc(m.name||"")+(m.rel?' — '+esc(relLabel(m.rel)):(i===0?' — குடும்பத் தலைவர்':''))+'</h3>';
-    F.forEach(function(x){var v=m[x[0]];if(!v||x[0]==="name"||x[0]==="rel")return;if(x[2]==="date"){var d=pd(v);v=d?fd(d):v}h+=fk(x[1],esc(v))});
+  if(viewMode==="matrix"){
+    h+=cardMatrixHtml(c, ms);
+  }else{
+    h+='<div class="fcard-items">';
+    ms.forEach(function(m,i){
+      h+='<div class="fm"><h3>'+(i+1)+'. '+esc(m.name||"")+(m.rel?' — '+esc(relLabel(m.rel)):(i===0?' — குடும்பத் தலைவர்':''))+'</h3>';
+      F.forEach(function(x){var v=m[x[0]];if(!v||x[0]==="name"||x[0]==="rel")return;if(x[2]==="date"){var d=pd(v);v=d?fd(d):v}h+=fk(x[1],esc(v))});
+      h+='</div>';
+    });
     h+='</div>';
-  });
+    h+='<div class="fmatrix-print-only" style="display:none">'+cardMatrixHtml(c, ms)+'</div>';
+  }
   return h+'</div></div>';
 }
 function fcm(t,c){msgBox("fcMsg",t,c)}
@@ -2087,12 +2238,14 @@ function cardShow(j){   /* j = cardInfo / cardLink result: show the link (if one
   $("fcMake").textContent=has?"புதிய இணைப்பை உருவாக்கு":"இணைப்பை உருவாக்கு";
   if(has)$("fcLink").value=cardUrl(FC.id,j.key);
 }
+var FC={id:"",f:null,max:365,has:false,mode:"card"};
 async function openCard(id){
   var f=pageFams.find(function(r){return r.id===id});if(!f)return;
   var j=await call({action:"cardInfo",admin:adminPw,id:id});
   if(!(j&&j.ok)){aMsg(errText(j),"bad");return}
-  FC={id:id,f:f,max:j.maxDays||365,has:false};
-  $("fcCard").innerHTML=cardHtml(f);$("fcNum").value=f.phone||"";
+  FC={id:id,f:f,max:j.maxDays||365,has:false,mode:"card"};
+  $("fcCard").innerHTML=cardHtml(f,"card");$("fcNum").value=f.phone||"";
+  if($("fcTog"))$("fcTog").textContent=tx("📊 Matrix பார்வை");
   $("fcDays").max=FC.max;$("fcDays").value=j.defDays||1;
   cardShow(j);
   fcm(j.exists?"இந்த இணைப்பு செல்லுபடியாகும் நாள்: "+untilText(j.until):(j.expired?"முந்தைய இணைப்பின் காலம் முடிந்துவிட்டது. புதிய இணைப்பை உருவாக்கவும்.":"செல்லுபடியாகும் நாட்களை உள்ளிட்டு இணைப்பை உருவாக்கவும்."),"ok");
@@ -2120,21 +2273,41 @@ $("fcCopy").onclick=function(){
   function fb(){$("fcLink").select();try{document.execCommand("copy");done()}catch(e){}}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,fb);else fb();
 };
-$("fcPrint").onclick=function(){document.body.classList.add("cardprint");window.print();document.body.classList.remove("cardprint")};
+$("fcPrint").onclick=function(){document.body.classList.remove("matrixprint");document.body.classList.add("cardprint");window.print();document.body.classList.remove("cardprint")};
+if($("fcPrintMatrix"))$("fcPrintMatrix").onclick=function(){document.body.classList.add("cardprint","matrixprint");window.print();document.body.classList.remove("cardprint","matrixprint")};
+if($("fcTog"))$("fcTog").onclick=function(){
+  if(!FC.f)return;
+  FC.mode=(FC.mode==="matrix"?"card":"matrix");
+  $("fcCard").innerHTML=cardHtml(FC.f,FC.mode);
+  $("fcTog").textContent=FC.mode==="matrix"?tx("📇 அட்டைப் பார்வை"):tx("📊 Matrix பார்வை");
+};
 $("fcMake").onclick=makeCard;
 $("fcDays").onkeydown=function(e){if(e.key==="Enter")makeCard()};
 $("fcClose").onclick=closeCard;
 $("fcm").onclick=function(e){if(e.target===this)closeCard()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fcm").classList.contains("on"))closeCard()});
-window.addEventListener("afterprint",function(){document.body.classList.remove("cardprint")});
-$("cvPrint").onclick=function(){window.print()};
+window.addEventListener("afterprint",function(){document.body.classList.remove("cardprint","matrixprint")});
+var CV_DATA=null,CV_MODE="card";
+$("cvPrint").onclick=function(){document.body.classList.remove("matrixprint");window.print()};
+if($("cvPrintMatrix"))$("cvPrintMatrix").onclick=function(){document.body.classList.add("matrixprint");window.print();document.body.classList.remove("matrixprint")};
+if($("cvTog"))$("cvTog").onclick=function(){
+  if(!CV_DATA)return;
+  CV_MODE=(CV_MODE==="matrix"?"card":"matrix");
+  $("cvBody").innerHTML=cardHtml(CV_DATA,CV_MODE)+(CV_DATA.until?'<p class="mut noprint" style="margin:10px 0 0">இந்த இணைப்பு செல்லுபடியாகும் நாள்: '+esc(untilText(CV_DATA.until))+'. அதற்குள் அச்சிட்டு அல்லது PDF ஆகச் சேமித்துக் கொள்ளவும்.</p>':'');
+  $("cvTog").textContent=CV_MODE==="matrix"?tx("📇 அட்டைப் பார்வை"):tx("📊 Matrix பார்வை");
+};
 function cardBoot(){   /* a family opened its card link: show ONLY the card (no login) */
   var m=/^#card=([a-z0-9]+)\.([a-f0-9]{32})$/.exec(location.hash);if(!m)return false;
   ["hGate","hMain","subMain","gate","app","vA"].forEach(function(i){var e=$(i);if(e)e.classList.add("hide")});
   document.body.classList.remove("gateMode");$("cardView").classList.remove("hide");
   $("cvBody").innerHTML='<p class="mut">சரிபார்க்கிறது…</p>';
   call({action:"cardGet",id:m[1],key:m[2]}).then(function(j){
-    $("cvBody").innerHTML=(j&&j.ok)?cardHtml(j.card)+(j.until?'<p class="mut noprint" style="margin:10px 0 0">இந்த இணைப்பு செல்லுபடியாகும் நாள்: '+esc(untilText(j.until))+'. அதற்குள் அச்சிட்டு அல்லது PDF ஆகச் சேமித்துக் கொள்ளவும்.</p>':''):'<p class="msg bad">'+esc(j&&j.error==="network"?errText(j):j&&j.error==="expired"?"இந்த இணைப்பின் காலம் முடிந்துவிட்டது. புதிய இணைப்புக்கு உங்கள் தன்னார்வலரை அல்லது பங்கு அலுவலகத்தை அணுகவும்.":"இணைப்பு செல்லாது அல்லது புதுப்பிக்கப்பட்டுள்ளது.")+'</p>';
+    if(j&&j.ok){
+      CV_DATA=j.card;CV_DATA.until=j.until;CV_MODE="card";
+      $("cvBody").innerHTML=cardHtml(j.card,CV_MODE)+(j.until?'<p class="mut noprint" style="margin:10px 0 0">இந்த இணைப்பு செல்லுபடியாகும் நாள்: '+esc(untilText(j.until))+'. அதற்குள் அச்சிட்டு அல்லது PDF ஆகச் சேமித்துக் கொள்ளவும்.</p>':'');
+    }else{
+      $("cvBody").innerHTML='<p class="msg bad">'+esc(j&&j.error==="network"?errText(j):j&&j.error==="expired"?"இந்த இணைப்பின் காலம் முடிந்துவிட்டது. புதிய இணைப்புக்கு உங்கள் தன்னார்வலரை அல்லது பங்கு அலுவலகத்தை அணுகவும்.":"இணைப்பு செல்லாது அல்லது புதுப்பிக்கப்பட்டுள்ளது.")+'</p>';
+    }
   });
   return true;
 }
@@ -2152,6 +2325,8 @@ var EX={ /* whole-text matches (short words, data values, table headers) */
 "மொத்த உறுப்பினர்கள்":"Total members","இறந்தவர்கள்":"Deceased","ஆண் (உயிருடன்)":"Male (living)","பெண் (உயிருடன்)":"Female (living)","புதிய குடும்பங்கள் (30 நாள்)":"New families (30 days)",
 "சராசரி உறுப்பினர் / குடும்பம்":"Avg. members / family","அலைபேசி உள்ள குடும்பங்கள்":"Families with a phone number",
 "குழந்தைகள் 0–12":"Children 0–12","குழந்தைகள் 0-12":"Children 0-12","முதியோர் 60+":"Seniors 60+","முதியோர் 60+ ":"Seniors 60+",
+"பெரியவர் 13–59":"Adults 13–59","பெரியவர் 13-59":"Adults 13-59","பாலினம்":"Gender","வயது":"Age",
+"Matrix அச்சிடு":"Print Matrix","Matrix பார்வை":"Matrix View","🖨 Matrix அச்சிடு":"🖨 Print Matrix","📊 Matrix பார்வை":"📊 Matrix View","📇 அட்டைப் பார்வை":"📇 Card View","அட்டைப் பார்வை":"Card View",
 "குழந்தைகள் (0–12)":"Children (0–12)","இளைஞர் (13–25)":"Youth (13–25)","பெரியவர் (26–59)":"Adults (26–59)","முதியோர் (60+)":"Seniors (60+)","பிறந்த தேதி இல்லை":"No date of birth",
 "திருமணமாகாதவர்":"Unmarried","திருமணமானவர்":"Married","விதவை / மனைவியை இழந்தவர்":"Widow / Widower","துறவறம்":"Religious life",
 "திருமுழுக்கு":"Baptism","புது நன்மை":"First Communion","உறுதி பூசுதல்":"Confirmation",
