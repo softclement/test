@@ -602,15 +602,71 @@ body:not(.vfOn) #tV{display:none}
   align-items:center
 }
 
+/* Church Logo in Login Cards */
+.church-logo-wrap{
+  text-align:center;
+  margin:4px 0 16px;
+}
+.church-logo{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:50%;
+  box-shadow:var(--sh-md);
+  border:3px solid var(--card);
+  outline:2px solid var(--pri-light);
+  display:inline-block;
+  transition:transform .2s ease;
+}
+.church-logo:hover{
+  transform:scale(1.05);
+}
+
+/* Enhanced Emoji & Icon Sizing */
+.ico, .emoji, .icon{
+  font-size:1.24em;
+  line-height:1;
+  display:inline-block;
+  vertical-align:-0.12em;
+}
+.langbar span{
+  font-size:1.25rem;
+  padding:0 4px;
+}
+h2 .ico{
+  font-size:1.24rem;
+  line-height:1;
+}
+
 /* Anbiyam Dashboard Table & Border Boxes */
+.anbi-dt{
+  border-collapse:collapse;
+  width:100%;
+}
+.anbi-dt th{
+  font-weight:700!important;
+  padding:8px 10px;
+  font-size:.84rem;
+  border:1px solid var(--line);
+  text-align:center;
+  vertical-align:middle;
+}
+.anbi-dt td{
+  font-weight:400!important;
+  padding:8px 10px;
+  font-size:.86rem;
+  border:1px solid var(--line);
+}
+.anbi-dt tbody tr:hover td{
+  background:rgba(30,58,138,.03);
+}
+
+/* Families column border box */
 .anbi-dt th.th-grp-fam{
   background:rgba(217,119,6,.1)!important;
   color:var(--acc)!important;
   font-weight:700!important;
-  border-left:2px solid var(--acc)!important;
-  border-right:2px solid var(--acc)!important;
-  border-top:2px solid var(--acc)!important;
-  border-bottom:2px solid var(--acc)!important;
+  border:2px solid var(--acc)!important;
   text-align:center;
   vertical-align:middle
 }
@@ -621,16 +677,17 @@ body:not(.vfOn) #tV{display:none}
   text-align:center
 }
 .anbi-dt tbody tr:last-child td.col-grp-fam,.anbi-dt tr.tot-row th.col-grp-fam{
-  border-bottom:2px solid var(--acc)!important
+  border-bottom:2px solid var(--acc)!important;
+  border-left:2px solid var(--acc)!important;
+  border-right:2px solid var(--acc)!important;
 }
+
+/* Living column border box */
 .anbi-dt th.th-grp-liv{
   background:rgba(5,150,105,.1)!important;
   color:var(--succ)!important;
   font-weight:700!important;
-  border-left:2px solid var(--succ)!important;
-  border-right:2px solid var(--succ)!important;
-  border-top:2px solid var(--succ)!important;
-  border-bottom:2px solid var(--succ)!important;
+  border:2px solid var(--succ)!important;
   text-align:center;
   vertical-align:middle
 }
@@ -641,20 +698,27 @@ body:not(.vfOn) #tV{display:none}
   text-align:center
 }
 .anbi-dt tbody tr:last-child td.col-grp-liv,.anbi-dt tr.tot-row th.col-grp-liv{
-  border-bottom:2px solid var(--succ)!important
+  border-bottom:2px solid var(--succ)!important;
+  border-left:2px solid var(--succ)!important;
+  border-right:2px solid var(--succ)!important;
 }
+
+/* Gender Group border box */
 .anbi-dt th.th-grp-gender{
   background:rgba(30,58,138,.1)!important;
   color:var(--pri)!important;
   font-weight:700!important;
-  border-left:2px solid var(--pri)!important;
-  border-right:2px solid var(--pri)!important;
-  border-top:2px solid var(--pri)!important;
+  border:2px solid var(--pri)!important;
   text-align:center
 }
 .anbi-dt th.col-grp-gender,.anbi-dt td.col-grp-gender{
   background:rgba(30,58,138,.025);
   text-align:center
+}
+.anbi-dt thead tr th.col-grp-gender{
+  border-bottom:2px solid var(--pri)!important;
+  border-top:2px solid var(--pri)!important;
+  font-weight:700!important;
 }
 .anbi-dt tr th.col-grp-gender:first-of-type,.anbi-dt tr td.col-grp-gender-first,.anbi-dt tr th.col-grp-gender-first{
   border-left:2px solid var(--pri)!important
@@ -662,18 +726,26 @@ body:not(.vfOn) #tV{display:none}
 .anbi-dt tr th.col-grp-gender:nth-of-type(3),.anbi-dt tr td.col-grp-gender-last,.anbi-dt tr th.col-grp-gender-last{
   border-right:2px solid var(--pri)!important
 }
+.anbi-dt tbody tr:last-child td.col-grp-gender,.anbi-dt tr.tot-row th.col-grp-gender{
+  border-bottom:2px solid var(--pri)!important;
+}
+
+/* Age Group border box */
 .anbi-dt th.th-grp-age{
   background:rgba(217,119,6,.1)!important;
   color:var(--acc)!important;
   font-weight:700!important;
-  border-left:2px solid var(--acc)!important;
-  border-right:2px solid var(--acc)!important;
-  border-top:2px solid var(--acc)!important;
+  border:2px solid var(--acc)!important;
   text-align:center
 }
 .anbi-dt th.col-grp-age,.anbi-dt td.col-grp-age{
   background:rgba(217,119,6,.025);
   text-align:center
+}
+.anbi-dt thead tr th.col-grp-age{
+  border-bottom:2px solid var(--acc)!important;
+  border-top:2px solid var(--acc)!important;
+  font-weight:700!important;
 }
 .anbi-dt tr th.col-grp-age:nth-of-type(4),.anbi-dt tr td.col-grp-age-first,.anbi-dt tr th.col-grp-age-first{
   border-left:2px solid var(--acc)!important
@@ -681,12 +753,17 @@ body:not(.vfOn) #tV{display:none}
 .anbi-dt tr th.col-grp-age:last-of-type,.anbi-dt tr td.col-grp-age-last,.anbi-dt tr th.col-grp-age-last{
   border-right:2px solid var(--acc)!important
 }
+.anbi-dt tbody tr:last-child td.col-grp-age,.anbi-dt tr.tot-row th.col-grp-age{
+  border-bottom:2px solid var(--acc)!important;
+}
+
 .anbi-dt tbody tr:last-child td{
   border-bottom:2px solid var(--line)
 }
 .anbi-dt tr.tot-row th{
   border-top:2px solid var(--line);
-  border-bottom:2px solid var(--line)
+  border-bottom:2px solid var(--line);
+  background:var(--mbg);
 }
 
 /* Paired horizontal graph bars per Anbiyam */
@@ -734,7 +811,8 @@ body:not(.vfOn) #tV{display:none}
 <p class="sub" id="subMain">உங்கள் குடும்பத்தின் விவரங்களை நிரப்பி சமர்ப்பிக்கவும்.</p>
 <div id="cardView" class="hide"><div id="cvBody"></div><div class="acts noprint" style="margin-top:14px"><button id="cvTog" type="button" class="sm">📇 அட்டைப் பார்வை</button><button id="cvPrint" type="button" class="p">அச்சிடு / PDF</button><button id="cvPrintMatrix" type="button" class="sm">🖨 Matrix அச்சிடு</button></div></div>
 <div id="gate" class="card">
-<h2>தன்னார்வலர் உள்நுழைவு</h2>
+<div class="church-logo-wrap"><img src="Church.jpg" alt="Sentharapatti Parish Church" class="church-logo"></div>
+<h2><span class="ico">👤</span> தன்னார்வலர் உள்நுழைவு</h2>
 <p class="mut" style="margin:0 0 4px">அலைபேசி எண்ணையும் கடவுச்சொல்லையும் உள்ளிட்டு உள்நுழையவும். கணக்கு இல்லையெனில் நிர்வாகியைத் தொடர்பு கொள்ளவும்.</p>
 <label for="gMob">அலைபேசி எண்</label>
 <input id="gMob" type="tel" inputmode="numeric" autocomplete="username">
@@ -742,11 +820,11 @@ body:not(.vfOn) #tV{display:none}
 <input id="gPw" type="password" autocomplete="current-password">
 <div id="gMsg"></div>
 <button id="gLogin" class="p" type="button" style="width:100%;margin-top:12px">உள்நுழை</button>
-<button id="gAdmin" class="link" type="button" style="margin-top:10px;color:var(--mut)">நிர்வாகி உள்நுழைவு</button>
+<button id="gAdmin" class="link" type="button" style="margin-top:10px;color:var(--mut)">🔐 நிர்வாகி உள்நுழைவு</button>
 </div>
 <div id="app" class="hide">
-<div id="whoBar" class="card noprint hide"><div class="hd" style="align-items:center"><span>👤 <b id="whoName"></b></span><span><button id="vPwOpen" class="sm" type="button">🔑 கடவுச்சொல் மாற்று</button> <button id="vOut" class="sm" type="button">வெளியேறு</button></span></div></div>
-<div id="vpCard" class="card noprint hide"><h2>கடவுச்சொல் மாற்று</h2>
+<div id="whoBar" class="card noprint hide"><div class="hd" style="align-items:center"><span><span class="ico">👤</span> <b id="whoName"></b></span><span><button id="vPwOpen" class="sm" type="button"><span class="ico">🔑</span> கடவுச்சொல் மாற்று</button> <button id="vOut" class="sm" type="button"><span class="ico">🚪</span> வெளியேறு</button></span></div></div>
+<div id="vpCard" class="card noprint hide"><h2><span class="ico">🔑</span> கடவுச்சொல் மாற்று</h2>
 <label for="vpCur">தற்போதைய கடவுச்சொல்</label><input id="vpCur" type="password" autocomplete="current-password">
 <label for="vpNew">புதிய கடவுச்சொல்</label><input id="vpNew" type="password" autocomplete="new-password">
 <label for="vpNew2">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</label><input id="vpNew2" type="password" autocomplete="new-password">
@@ -754,18 +832,18 @@ body:not(.vfOn) #tV{display:none}
 <button id="vpBtn" class="p" type="button" style="width:100%;margin-top:12px">கடவுச்சொல்லை மாற்று</button>
 <button id="vpCancel" class="link" type="button" style="margin-top:8px;color:var(--mut)">ரத்து செய்</button></div>
 <div class="tabs">
-<button id="tF" class="on" type="button">புதிய பதிவு</button>
-<button id="tL" type="button">என் பதிவுகள் (<span id="cnt">0</span>)</button>
-<button id="tA" type="button">நிர்வாகி</button>
-<button id="tV" type="button">✔ சரிபார்ப்பு</button>
-<button id="tC" type="button">💰 பங்களிப்புகள்</button>
+<button id="tF" class="on" type="button"><span class="ico">📝</span> புதிய பதிவு</button>
+<button id="tL" type="button"><span class="ico">📂</span> என் பதிவுகள் (<span id="cnt">0</span>)</button>
+<button id="tA" type="button"><span class="ico">🔐</span> நிர்வாகி</button>
+<button id="tV" type="button"><span class="ico">✔</span> சரிபார்ப்பு</button>
+<button id="tC" type="button"><span class="ico">💰</span> பங்களிப்புகள்</button>
 </div>
 
 <div id="vF">
 <div id="editBar" class="card hide"><b id="editName"></b><br><button id="cancelEdit" type="button" style="margin-top:8px">ரத்து செய்</button> <button id="delFam" class="link" type="button" style="margin-left:12px">இந்தப் பதிவை நீக்கு</button></div>
 
 <div class="card">
-<h2>குடும்ப விவரங்கள்</h2>
+<h2><span class="ico">👥</span> குடும்ப விவரங்கள்</h2>
 <label for="anbiyam">உங்கள் குடும்பம் எந்த அன்பியத்தைச் சேர்ந்தது?</label>
 <select id="anbiyam"><option value="">தேர்வு செய்க</option></select>
 <label for="head">குடும்பத் தலைவரின் பெயர்</label>
@@ -793,17 +871,18 @@ body:not(.vfOn) #tV{display:none}
 <div id="vA" class="hide">
 <div id="aMsg"></div>
 <div class="card" id="aLock">
-<h2>நிர்வாகி உள்நுழைவு</h2>
+<div class="church-logo-wrap"><img src="Church.jpg" alt="Sentharapatti Parish Church" class="church-logo"></div>
+<h2><span class="ico">🔐</span> நிர்வாகி உள்நுழைவு</h2>
 <label for="apw">கடவுச்சொல்</label>
 <input id="apw" type="password" autocomplete="off">
 <button id="alogin" class="p" type="button" style="width:100%;margin-top:12px">உள்நுழை</button>
 <button id="aBack" class="link" type="button" style="margin-top:10px;color:var(--mut)">← தன்னார்வலர் உள்நுழைவு</button>
 </div>
 <div id="aBody" class="hide">
-<div class="tabs noprint wrapt"><button id="sE" class="on" type="button">இன்றைய நிகழ்வுகள்</button><button id="sA" type="button">பதிவுகள்</button><button id="sG" type="button">அட்டவணைப் பார்வை</button><button id="sD" type="button">டாஷ்போர்டு</button><button id="sH" type="button">உள்நுழைவு வரலாறு</button><button id="sV" type="button">தன்னார்வலர்கள்</button><button id="sN" type="button">அன்பியங்கள்</button><button id="sK" type="button">சரிபார்ப்பு ஒதுக்கீடு</button><button id="sB" type="button">நீக்கப்பட்டவை</button><button id="sC" type="button">மாற்றப் பதிவு</button><button id="alogout" type="button">வெளியேறு</button></div>
+<div class="tabs noprint wrapt"><button id="sE" class="on" type="button"><span class="ico">📅</span> இன்றைய நிகழ்வுகள்</button><button id="sA" type="button"><span class="ico">📋</span> பதிவுகள்</button><button id="sG" type="button"><span class="ico">📑</span> அட்டவணைப் பார்வை</button><button id="sD" type="button"><span class="ico">📊</span> டாஷ்போர்டு</button><button id="sH" type="button"><span class="ico">🕒</span> உள்நுழைவு வரலாறு</button><button id="sV" type="button"><span class="ico">🤝</span> தன்னார்வலர்கள்</button><button id="sN" type="button"><span class="ico">⛪</span> அன்பியங்கள்</button><button id="sK" type="button"><span class="ico">✅</span> சரிபார்ப்பு ஒதுக்கீடு</button><button id="sB" type="button"><span class="ico">🗑️</span> நீக்கப்பட்டவை</button><button id="sC" type="button"><span class="ico">📜</span> மாற்றப் பதிவு</button><button id="alogout" type="button"><span class="ico">🚪</span> வெளியேறு</button></div>
 <div id="aRec" class="hide">
 <div class="card">
-<h2>அனைத்துப் பதிவுகள் (<span id="acnt">0</span>)</h2>
+<h2><span class="ico">📋</span> அனைத்துப் பதிவுகள் (<span id="acnt">0</span>)</h2>
 <div id="aStat" class="mut" style="margin:0 0 8px"></div>
 <div class="tools noprint" style="margin-bottom:8px"><select id="aVer" aria-label="சரிபார்ப்பு நிலை"><option value="">அனைத்தும்</option><option value="Pending">சரிபார்ப்பு நிலுவை</option><option value="Verified">சரிபார்க்கப்பட்டது</option></select><select id="aAnbF" aria-label="அன்பியம்"><option value="">எல்லா அன்பியங்களும்</option></select></div>
 <div class="tools noprint"><input id="aq" type="text" placeholder="பெயர் / அன்பியம் / எண் மூலம் தேடுக" style="flex:1 1 200px"><button id="aSearch" type="button" class="sm">தேடு</button></div>
@@ -822,7 +901,7 @@ body:not(.vfOn) #tV{display:none}
 <div id="aGrid" class="hide"></div>
 <div id="aAsg" class="hide"></div>
 <div id="aVol" class="hide">
-<div class="card"><div class="hd"><h2>தன்னார்வலர்கள் (<span id="vcnt">0</span>)</h2><button id="vRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div class="card"><div class="hd"><h2><span class="ico">🤝</span> தன்னார்வலர்கள் (<span id="vcnt">0</span>)</h2><button id="vRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <div id="vMsg"></div>
 <details><summary>+ புதிய தன்னார்வலரைச் சேர்க்க</summary>
 <label for="vName">பெயர்</label><input id="vName" autocomplete="off">
@@ -837,12 +916,12 @@ body:not(.vfOn) #tV{display:none}
 <div id="vList"></div></div>
 
 </div>
-<div id="aHist" class="hide"><div class="card"><div class="hd"><h2>உள்நுழைவு வரலாறு</h2><span class="tools"><select id="vlWho" aria-label="உள்நுழைவு வரலாறு"><option value="">அனைவரும்</option><option value="admin">நிர்வாகி</option><option value="vol">தன்னார்வலர்கள்</option></select><button id="lRef" type="button" class="sm">⟳ புதுப்பி</button><button id="vlCsv" type="button" class="sm">CSV</button></span></div>
+<div id="aHist" class="hide"><div class="card"><div class="hd"><h2><span class="ico">🕒</span> உள்நுழைவு வரலாறு</h2><span class="tools"><select id="vlWho" aria-label="உள்நுழைவு வரலாறு"><option value="">அனைவரும்</option><option value="admin">நிர்வாகி</option><option value="vol">தன்னார்வலர்கள்</option></select><button id="lRef" type="button" class="sm">⟳ புதுப்பி</button><button id="vlCsv" type="button" class="sm">CSV</button></span></div>
 <p class="mut" style="margin:0 0 8px">நேரம் / அலைபேசி / பெயர் தலைப்பைத் தொட்டால் வரிசைப்படுத்தலாம். சமீபத்திய 1000 பதிவுகள் வரை.</p>
 <div id="vLog"></div></div></div>
-<div id="aToday"><div class="card"><div class="hd"><h2>இன்றைய நிகழ்வுகள்</h2><button id="eRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div id="aToday"><div class="card"><div class="hd"><h2><span class="ico">📅</span> இன்றைய நிகழ்வுகள்</h2><button id="eRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <p class="mut" id="eDate" style="margin:0 0 8px"></p><div id="eBody"></div></div></div>
-<div id="aAnb" class="hide"><div class="card"><div class="hd"><h2>அன்பியங்கள் (<span id="ncnt">0</span>)</h2><button id="nRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div id="aAnb" class="hide"><div class="card"><div class="hd"><h2><span class="ico">⛪</span> அன்பியங்கள் (<span id="ncnt">0</span>)</h2><button id="nRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <p class="mut" style="margin:0 0 8px">செயலிழக்கச் செய்தால் புதிய பதிவுகளில் அந்தப் பெயர் தோன்றாது; ஏற்கனவே உள்ள பதிவுகள் மாறாது.</p>
 <div id="nMsg"></div>
 <details style="margin-bottom:10px"><summary>+ புதிய அன்பியத்தைச் சேர்க்க</summary>
@@ -850,10 +929,10 @@ body:not(.vfOn) #tV{display:none}
 <label for="nEn">ஆங்கிலப் பெயர் (விருப்பம்)</label><input id="nEn" autocomplete="off">
 <button id="nAdd" type="button" style="width:100%;margin-top:10px">அன்பியத்தைச் சேர்</button></details>
 <div id="nOrph"></div><div id="nList"></div></div></div>
-<div id="aBin" class="hide"><div class="card"><div class="hd"><h2>நீக்கப்பட்ட பதிவுகள்</h2><button id="bRef" type="button" class="sm">⟳ புதுப்பி</button></div>
+<div id="aBin" class="hide"><div class="card"><div class="hd"><h2><span class="ico">🗑️</span> நீக்கப்பட்ட பதிவுகள்</h2><button id="bRef" type="button" class="sm">⟳ புதுப்பி</button></div>
 <p class="mut" style="margin:0 0 8px">நீக்கப்பட்ட பதிவுகள் இங்கே சேமிக்கப்படும். 'மீட்டெடு' என்பதை அழுத்தினால் அவை மீண்டும் பதிவுகள் பட்டியலுக்கு வரும்.</p>
 <div id="bMsg"></div><div id="bList"></div></div></div>
-<div id="aLog" class="hide"><div class="card"><h2>மாற்றப் பதிவு</h2>
+<div id="aLog" class="hide"><div class="card"><h2><span class="ico">📜</span> மாற்றப் பதிவு</h2>
 <p class="mut" style="margin:0 0 8px">யார், எந்தப் பதிவை, எப்போது திருத்தினார் / நீக்கினார் என்பதை இங்கே காணலாம்.</p>
 <div id="cMsg"></div>
 <div class="tools"><input id="cq" type="text" placeholder="பெயர் / நபர் / செயல் மூலம் தேடுக" style="flex:1 1 200px"><button id="cSearch" type="button" class="sm">தேடு</button></div>
@@ -872,30 +951,30 @@ body:not(.vfOn) #tV{display:none}
 </div>
 <div id="dKpi" class="kpis"></div>
 <div class="dgrid">
-<div class="card"><h2>அன்பியம் வாரியாக</h2><div id="dAnbi"></div></div>
-<div class="card"><h2>பதிவு போக்கு &amp; குடும்ப அளவு</h2><div id="dTrend"></div></div>
+<div class="card"><h2><span class="ico">📊</span> அன்பியம் வாரியாக</h2><div id="dAnbi"></div></div>
+<div class="card"><h2><span class="ico">📈</span> பதிவு போக்கு &amp; குடும்ப அளவு</h2><div id="dTrend"></div></div>
 </div>
 <div class="card" style="margin-top:14px">
-<div class="hd"><h2>அன்பியம் சுருக்க அட்டவணை</h2><button type="button" class="sm noprint" data-exp="anbi">CSV</button></div>
+<div class="hd"><h2><span class="ico">📊</span> அன்பியம் சுருக்க அட்டவணை</h2><button type="button" class="sm noprint" data-exp="anbi">CSV</button></div>
 <div id="dAnbiTable"></div>
 </div>
 <div class="dgrid">
-<div class="card"><h2>வயது வாரியாக</h2><div id="dAge"></div></div>
-<div class="card"><h2>திருமண நிலை &amp; பாலினம்</h2><div id="dMar"></div></div>
+<div class="card"><h2><span class="ico">⏳</span> வயது வாரியாக</h2><div id="dAge"></div></div>
+<div class="card"><h2><span class="ico">💍</span> திருமண நிலை &amp; பாலினம்</h2><div id="dMar"></div></div>
 </div>
-<div class="card"><h2>அருட்சாதனங்கள்</h2><div id="dSac"></div></div>
-<div class="card pii"><div class="hd"><h2>அருட்சாதன நிலுவைப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="gap">CSV</button></div>
+<div class="card"><h2><span class="ico">🕊️</span> அருட்சாதனங்கள்</h2><div id="dSac"></div></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">⚠️</span> அருட்சாதன நிலுவைப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="gap">CSV</button></div>
 <div class="tools noprint"><label style="margin:0;font-weight:400">புது நன்மை வயது ≥ <input id="dFC" type="number" min="0" max="30" value="9" style="width:70px;display:inline-block"></label>
 <label style="margin:0;font-weight:400">உறுதி பூசுதல் வயது ≥ <input id="dCF" type="number" min="0" max="40" value="14" style="width:70px;display:inline-block"></label></div>
 <div id="dGapB"></div></div>
-<div class="card pii"><div class="hd"><h2>வரவிருக்கும் நிகழ்வுகள்</h2><button type="button" class="sm noprint" data-exp="ev">CSV</button></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🎉</span> வரவிருக்கும் நிகழ்வுகள்</h2><button type="button" class="sm noprint" data-exp="ev">CSV</button></div>
 <div class="tools noprint"><select id="dEvW" aria-label="காலம்"><option value="0">இன்று மட்டும்</option><option value="7" selected>அடுத்த 7 நாட்கள்</option><option value="30">அடுத்த 30 நாட்கள்</option><option value="60">அடுத்த 60 நாட்கள்</option><option value="90">அடுத்த 90 நாட்கள்</option><option value="month">இந்த மாதம்</option></select></div>
 <div id="dEvB"></div></div>
-<div class="card pii"><div class="hd"><h2>தரவுத் தர சோதனை</h2><button type="button" class="sm noprint" data-exp="q">CSV</button></div><div id="dQB"></div></div>
-<div class="card pii"><div class="hd"><h2>உறுப்பினர் தேடல்</h2><button type="button" class="sm noprint" data-exp="s">CSV</button></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🔍</span> தரவுத் தர சோதனை</h2><button type="button" class="sm noprint" data-exp="q">CSV</button></div><div id="dQB"></div></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🔎</span> உறுப்பினர் தேடல்</h2><button type="button" class="sm noprint" data-exp="s">CSV</button></div>
 <div class="tools noprint"><select id="dSa" aria-label="அன்பியம்"><option value="">எல்லா அன்பியங்களும்</option></select><input id="dSq" type="text" placeholder="பெயர் / தலைவர் / அன்பியம் / முகவரி / எண்" style="flex:1 1 220px"></div>
 <div id="dSB"></div></div>
-<div class="card pii"><div class="hd"><h2>குடும்பப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="fam">CSV</button></div><div id="dFamB"></div></div>
+<div class="card pii"><div class="hd"><h2><span class="ico">🏠</span> குடும்பப் பட்டியல்</h2><button type="button" class="sm noprint" data-exp="fam">CSV</button></div><div id="dFamB"></div></div>
 </div>
 
 </div>
@@ -945,7 +1024,7 @@ body:not(.vfOn) #tV{display:none}
 <div class="acts"><button id="fcTog" type="button" class="sm">📇 அட்டைப் பார்வை</button><button id="fcPrint" type="button" class="p">அச்சிடு / PDF</button><button id="fcPrintMatrix" type="button" class="sm">🖨 Matrix அச்சிடு</button><button id="fcClose" type="button">மூடு</button></div>
 </div></div></div>
 <script>
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxI6ecYIEg51LPrpsbmIBedSS_nCCbmzozYsdWKiOS9Wxq8hZYdB71rZABS3vFJAatR2w/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyKYCMPdSyP4c3ETLxaGQ1iJb2ZDgXqYCmP3ztRomLNF3ljXjarDKIjAlR4V6I5AirDzw/exec";
 var F=[["name","முழு பெயர்","text"],["gender","பாலினம்","sel",["ஆண்","பெண்","மற்றவை"]],["rel","குடும்பத் தலைவருடன் உறவு முறை","combo"],["status","உறுப்பினர் நிலை","sel",["உயிருடன்","இறந்தவர்"]],["dDate","இறந்த தேதி","date"],["dob","பிறந்த தேதி","date"],["pob","பிறந்த இடம்","text"],["bDate","திருமுழுக்கு பெற்ற தேதி","date"],["bPlace","திருமுழுக்கு பெற்ற பங்கு / இடம்","text"],["cDate","புது நன்மை பெற்ற தேதி","date"],["cPlace","புது நன்மை பெற்ற பங்கு / இடம்","text"],["kDate","உறுதி பூசுதல் பெற்ற தேதி","date"],["kPlace","உறுதி பூசுதல் பெற்ற பங்கு / இடம்","text"],["marital","திருமண நிலை","sel",["திருமணமாகாதவர்","திருமணமானவர்","விதவை / மனைவியை இழந்தவர்","துறவறம்"]],["mDate","திருமண / துறவற தேதி","date"],["mPlace","திருமணம் / துறவற இடம்","text"]];
 var REL=[["Mother","அம்மா"],["Father","அப்பா"],["Brother","சகோதரன்"],["Sister","சகோதரி"],["Son","மகன்"],["Daughter","மகள்"],["Husband","கணவர்"],["Wife","மனைவி"],["Grandfather","தாத்தா"],["Grandmother","பாட்டி"],["Grandson","பேரன்"],["Granddaughter","பேத்தி"],["Father-in-law","மாமனார்"],["Mother-in-law","மாமியார்"],["Brother-in-law","மைத்துனர்"],["Sister-in-law","மைத்துனி"]];
 function fillRel(){$("relList").innerHTML=REL.map(function(r){return'<option value="'+r[0]+'" label="'+(LANG==="en"?r[0]:r[1])+'"></option>'}).join("")}
@@ -1443,7 +1522,7 @@ function renderAnbi(){
     +'<th rowspan="2" class="th-grp-fam">'+tx("குடும்பங்கள்")+'</th>'
     +'<th rowspan="2" class="th-grp-liv">'+tx("உயிருடன்")+'</th>'
     +'<th colspan="3" class="th-grp-gender">'+tx("பாலினம்")+'</th>'
-    +'<th colspan="3" class="th-grp-age">'+tx("வயது")+'</th></tr>'
+    +'<th colspan="3" class="th-grp-age">'+tx("வயதுப் பிரிவு")+'</th></tr>'
     +'<tr><th class="col-grp-gender col-grp-gender-first">'+tx("ஆண்")+'</th><th class="col-grp-gender">'+tx("பெண்")+'</th><th class="col-grp-gender col-grp-gender-last">'+tx("மற்றவை")+'</th>'
     +'<th class="col-grp-age col-grp-age-first">'+tx("குழந்தைகள் 0–12")+'</th><th class="col-grp-age">'+tx("பெரியவர் 13–59")+'</th><th class="col-grp-age col-grp-age-last">'+tx("முதியோர் 60+")+'</th></tr>'
     +'</thead><tbody>';
@@ -1451,9 +1530,9 @@ function renderAnbi(){
     var o=st[k];for(var q in o)tot[q]+=o[q];
     out.push([k==="—"?k:anbNameOf(k),o.f,o.l,o.male,o.female,o.other,o.c,o.ad,o.s]);
     th+='<tr'+(k!=="—"?' data-anb="'+encodeURIComponent(k)+'"':'')+((k===dashAnb)?' class="sel"':'')+'>'
-      +'<td><b>'+esc(k==="—"?k:anbNameOf(k))+'</b></td>'
+      +'<td>'+esc(k==="—"?k:anbNameOf(k))+'</td>'
       +'<td class="col-grp-fam">'+o.f+'</td>'
-      +'<td class="col-grp-liv"><b>'+o.l+'</b></td>'
+      +'<td class="col-grp-liv">'+o.l+'</td>'
       +'<td class="col-grp-gender col-grp-gender-first">'+o.male+'</td><td class="col-grp-gender">'+o.female+'</td><td class="col-grp-gender col-grp-gender-last">'+o.other+'</td>'
       +'<td class="col-grp-age col-grp-age-first">'+o.c+'</td><td class="col-grp-age">'+o.ad+'</td><td class="col-grp-age col-grp-age-last">'+o.s+'</td></tr>';
   });
@@ -2380,7 +2459,7 @@ var EX={ /* whole-text matches (short words, data values, table headers) */
 "மொத்த உறுப்பினர்கள்":"Total members","இறந்தவர்கள்":"Deceased","ஆண் (உயிருடன்)":"Male (living)","பெண் (உயிருடன்)":"Female (living)","புதிய குடும்பங்கள் (30 நாள்)":"New families (30 days)",
 "சராசரி உறுப்பினர் / குடும்பம்":"Avg. members / family","அலைபேசி உள்ள குடும்பங்கள்":"Families with a phone number",
 "குழந்தைகள் 0–12":"Children 0–12","குழந்தைகள் 0-12":"Children 0-12","முதியோர் 60+":"Seniors 60+","முதியோர் 60+ ":"Seniors 60+",
-"பெரியவர் 13–59":"Adults 13–59","பெரியவர் 13-59":"Adults 13-59","பாலினம்":"Gender","வயது":"Age",
+"பெரியவர் 13–59":"Adults 13–59","பெரியவர் 13-59":"Adults 13-59","பாலினம்":"Gender","வயது":"Age","வயதுப் பிரிவு":"Age Group",
 "Matrix அச்சிடு":"Print Matrix","Matrix பார்வை":"Matrix View","🖨 Matrix அச்சிடு":"🖨 Print Matrix","📊 Matrix பார்வை":"📊 Matrix View","📇 அட்டைப் பார்வை":"📇 Card View","அட்டைப் பார்வை":"Card View",
 "குழந்தைகள் (0–12)":"Children (0–12)","இளைஞர் (13–25)":"Youth (13–25)","பெரியவர் (26–59)":"Adults (26–59)","முதியோர் (60+)":"Seniors (60+)","பிறந்த தேதி இல்லை":"No date of birth",
 "திருமணமாகாதவர்":"Unmarried","திருமணமானவர்":"Married","விதவை / மனைவியை இழந்தவர்":"Widow / Widower","துறவறம்":"Religious life",
@@ -2452,7 +2531,7 @@ var PH=[ /* phrases inside longer text */
 /* dashboard */
 ["வடிகட்டி:","Filter:"],["அன்பியம் வரைபடம் அனைத்து அன்பியங்களையும் காட்டும்; மற்ற பகுதிகள் இந்த அன்பியத்திற்கு மட்டும்.","the Anbiyam chart shows all anbiyams; the other sections show only this one."],
 ["எல்லா அன்பியங்களும்","All anbiyams"],["புதுப்பிக்கப்பட்ட நேரம்:","Last updated:"],
-["அன்பியம் சுருக்க அட்டவணை","Anbiyam Summary Matrix"],
+["அன்பியம் சுருக்க அட்டவணை","Anbiyam Summary Matrix"],["வயதுப் பிரிவு","Age Group"],
 ["நீலம் = உறுப்பினர்கள், தங்க நிறம் = குடும்பங்கள். வடிகட்ட ஒரு அன்பியத்தை அழுத்தவும் (மீண்டும் அழுத்தினால் நீக்கும்).","Blue = members, gold = families. Tap an anbiyam to filter (tap again to clear)."],
 ["புதிய குடும்பப் பதிவுகள் (கடந்த 12 மாதம்)","New family records (last 12 months)"],["பதிவு தேதி தரவு இல்லை.","No registration date data."],
 ["குடும்ப அளவு (உறுப்பினர் எண்ணிக்கை)","Family size (number of members)"],
